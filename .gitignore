@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets: API keys never go in this repo
+.env
+.env.*
+
+# Video and editing files belong in academy-videos or on drives
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.prproj
+*.drp
+
+# OS
+.DS_Store
+Thumbs.db
