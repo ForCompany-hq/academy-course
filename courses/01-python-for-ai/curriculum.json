@@ -1,0 +1,179 @@
+{
+  "course": {
+    "number": "01",
+    "slug": "01-python-for-ai",
+    "title": "بايثون: الخطوة الأولى نحو الذكاء الاصطناعي",
+    "title_en": "Python for AI: the first step",
+    "version": "v0.2",
+    "status": "مسودة",
+    "date": "2026-12-05"
+  },
+  "phases": [
+    {"n": 1, "title": "أساس بايثون", "title_en": "PYTHON FOUNDATIONS", "chapters": ["01", "02", "03", "04"], "outcome": "يكتب برامج صغيرة تتعامل مع النصوص والبيانات وتتخذ قرارات."},
+    {"n": 2, "title": "برامج حقيقية", "title_en": "REAL PROGRAMS", "chapters": ["05", "06", "07"], "outcome": "ينظّم الكود في دوال وملفات، ويقرأ البيانات ويحفظها، ويثبّت المكتبات."},
+    {"n": 3, "title": "الاتصال والذكاء الاصطناعي", "title_en": "APIs AND AI", "chapters": ["08", "09", "10"], "outcome": "يتصل بخدمات الإنترنت، ويستدعي نموذجاً لغوياً، ويبني أداة كاملة."}
+  ],
+  "chapters": [
+    {
+      "n": "01", "slug": "01-getting-started", "title": "البداية", "title_en": "GETTING STARTED",
+      "goal": "يفهم الطالب ما هي البرمجة وإلى أين يذهب هذا الكورس، ويشغّل أول برنامج على جهازه.",
+      "theory": [
+        {"slug": "01-why-python-for-ai", "title": "لماذا بايثون هي لغة الذكاء الاصطناعي", "summary": "ماذا سنبني في نهاية الكورس، وأين تُستخدم بايثون اليوم."},
+        {"slug": "02-how-programs-run", "title": "كيف يعمل البرنامج", "summary": "الكود، المفسّر (interpreter)، الطرفية، والفرق بين كتابة الكود وتشغيله."}
+      ],
+      "practice": [
+        {"slug": "01-setup", "title": "تثبيت Python و VS Code", "summary": "خطوة بخطوة على Windows و Mac، والبديل بدون تثبيت: Google Colab."},
+        {"slug": "02-first-program", "title": "أول برنامج", "summary": "print، تشغيل ملف .py، وقراءة أول رسالة خطأ بدون خوف."}
+      ],
+      "project": {"title": "بطاقة التعريف", "title_en": "Profile card", "summary": "برنامج يطبع بطاقة تعريف منسّقة عن الطالب في الطرفية.", "skills": ["print", "تشغيل ملف", "تنسيق النص"]},
+      "ai_link": "كل برنامج AI سنكتبه لاحقاً يبدأ من نفس الخطوة: ملف بايثون يعمل من الطرفية."
+    },
+    {
+      "n": "02", "slug": "02-basics", "title": "الأساسيات", "title_en": "THE BASICS",
+      "goal": "يخزّن البيانات في متغيرات ويعالجها، ويتعامل مع النصوص بثقة.",
+      "theory": [
+        {"slug": "01-variables-and-types", "title": "المتغيرات وأنواع البيانات", "summary": "int، float، str، bool، والتحويل بين الأنواع."},
+        {"slug": "02-strings", "title": "النصوص (strings)", "summary": "التقطيع، الدوال الجاهزة، و f-strings."},
+        {"slug": "03-input-and-operators", "title": "الإدخال والعمليات", "summary": "input، العمليات الحسابية، والمقارنة."}
+      ],
+      "practice": [
+        {"slug": "01-variables-drills", "title": "تمارين المتغيرات", "summary": "حسابات يومية وتحويل بين الأنواع وأخطاء النوع الشائعة."},
+        {"slug": "02-text-cleanup", "title": "تنظيف النص وتنسيقه", "summary": "إزالة المسافات، توحيد الحروف، واستبدال الكلمات في نص حقيقي."}
+      ],
+      "project": {"title": "محوّل العملات والوحدات", "title_en": "Unit converter", "summary": "برنامج يسأل المستخدم عن قيمة ووحدة، ويحوّلها ويطبع النتيجة بشكل مرتب.", "skills": ["input", "أنواع البيانات", "f-strings"]},
+      "ai_link": "كل ما يدخل ويخرج من النموذج اللغوي نص. التعامل مع الـ strings هو نصف العمل."
+    },
+    {
+      "n": "03", "slug": "03-control-flow", "title": "التحكم في سير البرنامج", "title_en": "CONTROL FLOW",
+      "goal": "يجعل البرنامج يقرّر ويكرّر.",
+      "theory": [
+        {"slug": "01-conditions", "title": "الشروط والمنطق", "summary": "if و elif و else، و and و or و not."},
+        {"slug": "02-loops", "title": "الحلقات", "summary": "for و while، ومتى نستخدم كلاً منهما."},
+        {"slug": "03-loop-control", "title": "التحكم في الحلقة", "summary": "range، break، continue، والحلقات المتداخلة."}
+      ],
+      "practice": [
+        {"slug": "01-grading-system", "title": "نظام تقدير الدرجات", "summary": "تصنيف درجات الطلاب بالشروط، مع التحقق من الإدخال."},
+        {"slug": "02-loop-drills", "title": "تمارين الحلقات", "summary": "العدّ، الجمع، البحث، ورسم أنماط في الطرفية."}
+      ],
+      "project": {"title": "لعبة الأسئلة", "title_en": "Quiz game", "summary": "لعبة أسئلة في الطرفية تحسب النتيجة وتعطي فرصة ثانية عند الخطأ.", "skills": ["الشروط", "الحلقات", "input"]},
+      "ai_link": "الـ Agent في جوهره حلقة: يسأل النموذج، يقرّر حسب الرد، ويكرّر حتى ينتهي."
+    },
+    {
+      "n": "04", "slug": "04-data-structures", "title": "هياكل البيانات", "title_en": "DATA STRUCTURES",
+      "goal": "يرتّب مجموعات البيانات ويختار الهيكل المناسب لكل حالة.",
+      "theory": [
+        {"slug": "01-lists", "title": "القوائم (lists)", "summary": "الإضافة، الحذف، الترتيب، والتقطيع."},
+        {"slug": "02-dictionaries", "title": "القواميس (dictionaries)", "summary": "المفتاح والقيمة، ولماذا هي شكل البيانات في كل API."},
+        {"slug": "03-tuples-and-sets", "title": "tuples و sets", "summary": "متى نستخدم كل نوع، والفرق بينها."},
+        {"slug": "04-comprehensions", "title": "الـ comprehensions", "summary": "بناء قائمة أو قاموس في سطر واحد، ومتى لا نفعل ذلك."}
+      ],
+      "practice": [
+        {"slug": "01-list-drills", "title": "تمارين القوائم", "summary": "فلترة، ترتيب، وإيجاد الأكبر والأصغر."},
+        {"slug": "02-word-counter", "title": "عدّ الكلمات بالقاموس", "summary": "حساب تكرار كل كلمة في نص."}
+      ],
+      "project": {"title": "محلّل النصوص", "title_en": "Text analyzer", "summary": "برنامج يأخذ نصاً ويعرض عدد الكلمات والجمل، والكلمات الأكثر تكراراً، والكلمات الفريدة.", "skills": ["lists", "dictionaries", "sets", "strings"]},
+      "ai_link": "النموذج اللغوي يقطّع النص إلى tokens ويعدّها. هنا نفعل نسخة بسيطة من ذلك بأيدينا."
+    },
+    {
+      "n": "05", "slug": "05-functions-and-modules", "title": "الدوال وتنظيم الكود", "title_en": "FUNCTIONS AND MODULES",
+      "goal": "يكتب كوداً يُعاد استخدامه، ويثبّت المكتبات، ويتعامل مع الأخطاء.",
+      "theory": [
+        {"slug": "01-functions", "title": "الدوال", "summary": "المعاملات، القيم المرجعة، والقيم الافتراضية."},
+        {"slug": "02-scope-and-docstrings", "title": "النطاق والتوثيق", "summary": "scope، و docstrings، و type hints باختصار."},
+        {"slug": "03-modules-and-imports", "title": "الـ modules و import", "summary": "تقسيم الكود إلى ملفات، والمكتبة القياسية."},
+        {"slug": "04-errors-and-exceptions", "title": "الأخطاء والاستثناءات", "summary": "قراءة الـ traceback، و try و except."}
+      ],
+      "practice": [
+        {"slug": "01-refactor-with-functions", "title": "إعادة كتابة مشروع بالدوال", "summary": "نأخذ لعبة الأسئلة ونقسّمها إلى دوال واضحة."},
+        {"slug": "02-venv-and-pip", "title": "البيئة الافتراضية و pip", "summary": "إنشاء venv، تثبيت مكتبة، وملف requirements.txt."},
+        {"slug": "03-debugging", "title": "تتبّع الأخطاء وإصلاحها", "summary": "خمسة أخطاء حقيقية، نقرأها ونصلحها واحداً واحداً."}
+      ],
+      "project": {"title": "مدير المهام", "title_en": "Task manager", "summary": "مدير مهام في الطرفية: إضافة، عرض، إنهاء، وحذف، مقسّم على ملفات ومحمي من الإدخال الخاطئ.", "skills": ["functions", "modules", "try / except", "lists"]},
+      "ai_link": "مكتبات الـ AI كلها تُثبَّت بـ pip وتُستدعى كدوال. هنا نتعلم كيف نقرأها ونستخدمها."
+    },
+    {
+      "n": "06", "slug": "06-files-and-data", "title": "الملفات والبيانات", "title_en": "FILES AND DATA",
+      "goal": "يقرأ بيانات حقيقية من ملفات، ويحلّلها، ويحفظ النتائج.",
+      "theory": [
+        {"slug": "01-files-and-paths", "title": "الملفات والمسارات", "summary": "القراءة والكتابة، with، و pathlib."},
+        {"slug": "02-csv-and-json", "title": "CSV و JSON", "summary": "أشهر صيغتين للبيانات، ومتى نستخدم كلاً منهما."},
+        {"slug": "03-intro-to-pandas", "title": "مدخل إلى pandas", "summary": "قراءة جدول، فلترة، وتجميع وتلخيص."}
+      ],
+      "practice": [
+        {"slug": "01-csv-to-json", "title": "تحويل البيانات", "summary": "قراءة ملف CSV وتحويله إلى JSON والعكس."},
+        {"slug": "02-pandas-analysis", "title": "تحليل جدول بـ pandas", "summary": "أسئلة حقيقية على ملف بيانات والإجابة عنها بالكود."}
+      ],
+      "project": {"title": "متتبّع المصاريف", "title_en": "Expense tracker", "summary": "يسجّل المصاريف في ملف CSV، ويطبع تقريراً شهرياً حسب الفئة، ويحفظ الملخص في JSON.", "skills": ["files", "CSV", "JSON", "pandas"]},
+      "ai_link": "ما نعطيه للنموذج من مستندات وبيانات يأتي من ملفات. وما يرجعه نحفظه في ملفات."
+    },
+    {
+      "n": "07", "slug": "07-classes", "title": "الكلاسات", "title_en": "CLASSES",
+      "goal": "يفهم الكلاسات والكائنات بالقدر الذي يحتاجه لقراءة كود المكتبات واستخدامها.",
+      "theory": [
+        {"slug": "01-classes-and-objects", "title": "الكلاسات والكائنات", "summary": "لماذا نحتاجها، و __init__، والخصائص."},
+        {"slug": "02-methods-and-reading-libraries", "title": "الـ methods وقراءة كود المكتبات", "summary": "ماذا يعني client.chat(...) حين نراه في التوثيق."}
+      ],
+      "practice": [
+        {"slug": "01-tasks-as-classes", "title": "مدير المهام بالكلاسات", "summary": "نحوّل مشروع الشابتر 05 إلى كلاس Task وكلاس TaskList."}
+      ],
+      "project": {"title": "نظام مكتبة صغيرة", "title_en": "Mini library system", "summary": "كتب وأعضاء وإعارة وإرجاع، مع حفظ الحالة في ملف JSON.", "skills": ["classes", "methods", "JSON"]},
+      "ai_link": "أي SDK لنموذج لغوي هو مجموعة كلاسات. بعد هذا الشابتر يصبح التوثيق مقروءاً."
+    },
+    {
+      "n": "08", "slug": "08-apis", "title": "الاتصال بالعالم: APIs", "title_en": "APIs",
+      "goal": "يرسل طلباً لخدمة على الإنترنت، ويقرأ ردها، ويحفظ مفتاحه بأمان.",
+      "theory": [
+        {"slug": "01-how-the-web-talks", "title": "كيف تتكلم البرامج عبر الإنترنت", "summary": "HTTP، الطلب والرد، GET و POST، والـ status codes."},
+        {"slug": "02-reading-api-docs", "title": "قراءة توثيق أي API", "summary": "الـ endpoint، المعاملات، وشكل الرد JSON."},
+        {"slug": "03-api-keys-and-env", "title": "مفاتيح API والأمان", "summary": "متغيرات البيئة وملف .env، ولماذا لا يوضع المفتاح داخل الكود أبداً."}
+      ],
+      "practice": [
+        {"slug": "01-first-request", "title": "أول طلب بـ requests", "summary": "نطلب بيانات من API مجاني ونقرأ الرد."},
+        {"slug": "02-errors-and-limits", "title": "الأخطاء والحدود", "summary": "timeouts، الـ rate limits، وإعادة المحاولة."}
+      ],
+      "project": {"title": "تطبيق الطقس", "title_en": "Weather CLI", "summary": "يكتب المستخدم اسم مدينة فيحصل على حالة الطقس الحالية وتوقعات الأيام القادمة من API مجاني.", "skills": ["requests", "JSON", "error handling", "functions"]},
+      "ai_link": "النموذج اللغوي خدمة على الإنترنت مثل أي API آخر. هذا الشابتر هو الجسر إلى الـ AI."
+    },
+    {
+      "n": "09", "slug": "09-intro-to-ai", "title": "مدخل إلى الذكاء الاصطناعي", "title_en": "INTRO TO AI",
+      "goal": "يفهم ما يحدث داخل النموذج اللغوي بلا مبالغة، ويستدعيه من بايثون، ويعرف متى لا يستخدمه.",
+      "theory": [
+        {"slug": "01-what-is-ai", "title": "ما هو AI و Machine Learning و LLM", "summary": "التعريفات الصحيحة، بدون مبالغة وبدون تخويف."},
+        {"slug": "02-how-llms-work", "title": "كيف يعمل النموذج اللغوي", "summary": "tokens، نافذة السياق، والاحتمالات."},
+        {"slug": "03-prompting", "title": "كتابة الـ prompt", "summary": "التعليمات، السياق، الأمثلة، وشكل المخرجات."},
+        {"slug": "04-limits-and-costs", "title": "الحدود والتكلفة", "summary": "الهلوسة، التكلفة، الخصوصية، ومتى لا نستخدم AI."}
+      ],
+      "practice": [
+        {"slug": "01-first-llm-call", "title": "أول استدعاء لنموذج لغوي", "summary": "إرسال سؤال من بايثون وقراءة الرد."},
+        {"slug": "02-system-prompt-and-chat", "title": "الـ system prompt والمحادثة", "summary": "تحديد دور النموذج، وإرسال تاريخ المحادثة."},
+        {"slug": "03-structured-output", "title": "المخرجات المنظمة", "summary": "طلب الرد بصيغة JSON واستخدامه مباشرة في الكود."}
+      ],
+      "project": {"title": "مساعد المحادثة", "title_en": "Chat assistant", "summary": "مساعد في الطرفية بدور محدد يتذكر المحادثة، ويحفظها في ملف، ويعرض تكلفة كل جلسة بالـ tokens.", "skills": ["LLM API", "system prompt", "lists", "files"]},
+      "ai_link": "هنا يلتقي كل ما سبق: نصوص، حلقات، قواميس، ملفات، و API."
+    },
+    {
+      "n": "10", "slug": "10-final-project", "title": "المشروع النهائي", "title_en": "FINAL PROJECT",
+      "goal": "يبني أداة كاملة من الصفر، بهيكل مشروع حقيقي، وينشرها على GitHub.",
+      "theory": [
+        {"slug": "01-from-problem-to-spec", "title": "من المشكلة إلى المواصفات", "summary": "كيف نحدد ماذا نبني قبل أن نكتب سطراً واحداً."},
+        {"slug": "02-project-structure", "title": "هيكل مشروع بايثون حقيقي", "summary": "المجلدات، README، requirements.txt، و .gitignore."}
+      ],
+      "practice": [
+        {"slug": "01-build-part-1", "title": "البناء: قراءة المستندات ومعالجتها", "summary": "قراءة ملفات المجلد وتجهيز النص للنموذج."},
+        {"slug": "02-build-part-2", "title": "البناء: ربط النموذج والمخرجات", "summary": "التلخيص والتصنيف وحفظ النتائج في CSV."},
+        {"slug": "03-test-and-publish", "title": "الاختبار والنشر", "summary": "تجربة الأداة على ملفات حقيقية، تحسينها، ورفعها على GitHub."}
+      ],
+      "project": {"title": "محلّل المستندات بالذكاء الاصطناعي", "title_en": "AI document analyzer", "summary": "أداة تقرأ مجلداً من المستندات، فتلخّص كل ملف وتصنّفه وتستخرج أهم نقاطه، وتجيب عن أسئلة عنها، وتحفظ تقريراً في CSV.", "skills": ["كل ما سبق"]},
+      "ai_link": "أداة حقيقية يمكن أن يستخدمها الطالب في عمله أو دراسته، وتصلح أساساً للكورس التالي."
+    }
+  ],
+  "open_questions": [
+    "مستوى الجمهور النهائي: مبتدئ تماماً، أم يعرف أساسيات البرمجة.",
+    "لهجة الشرح.",
+    "مجاني أم مدفوع، أو جزء مجاني على يوتيوب والباقي مدفوع.",
+    "شكل التقديم: فيديوهات مسجّلة فقط، أم مع جلسات مباشرة.",
+    "طول الدرس المستهدف.",
+    "مزوّد النموذج اللغوي في الشابتر 09، وهل نستخدم نموذجاً مجانياً أو محلياً حتى لا يدفع الطالب.",
+    "هل يُسجَّل مشروع الشابتر كفيديو واحد أم على أجزاء."
+  ]
+}

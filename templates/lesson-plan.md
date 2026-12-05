@@ -2,8 +2,9 @@
 
 | | |
 | --- | --- |
+| الرمز | `<NN>-T<n>` أو `<NN>-P<n>` أو `<NN>-PR` |
 | الكورس | `<NN-course-slug>` |
-| مجلد الدرس | `<NN-lesson-slug>` (نفس الاسم في `academy-videos`) |
+| المسار | `<NN-chapter-slug>/theory/<NN-lesson-slug>/` (نفس المسار في `academy-videos`) |
 | المدة المتوقعة | <دقائق> |
 | الحالة | فكرة / مسودة / جاهز للتسجيل / مسجّل / منشور |
 

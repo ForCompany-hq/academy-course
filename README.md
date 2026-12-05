@@ -15,25 +15,34 @@
 
 | # | الكورس | المجلد | الحالة |
 | --- | --- | --- | --- |
-| 01 | بايثون: الخطوة الأولى نحو الذكاء الاصطناعي | `courses/01-python-for-ai/` | مسودة المنهج · دليل المسار PDF في `track/track.pdf` |
+| 01 | بايثون: الخطوة الأولى نحو الذكاء الاصطناعي | `courses/01-python-for-ai/` | مسودة v0.2: 10 شباتر، 62 حلقة · الفهرس في `outline.md` · الدليل PDF في `track/track.pdf` |
 
 ## ترتيب المجلدات
 
+كل كورس مقسّم إلى **شباتر**، وكل شابتر فيه ثلاثة أجزاء: **شروحات نظرية** (`theory`)، **تطبيق عملي** (`practice`)، و**مشروع الشابتر** (`project`).
+
 ```
 academy-course/
-├── README.md                          ← هذا الملف
-├── CLAUDE.md                          ← سياق لجلسات Claude
-├── templates/
-│   └── lesson-plan.md                 ← قالب خطة الدرس
+├── README.md
+├── CLAUDE.md
+├── templates/lesson-plan.md
 └── courses/
     └── 01-python-for-ai/
-        ├── outline.md                 ← الأهداف، الجمهور، الوحدات، قائمة الدروس، المشروع
-        ├── track/                     ← دليل المسار: track.pdf ومصدره track.html
-        └── lessons/
-            └── 01-why-python-for-ai/  ← مجلد لكل درس
-                ├── lesson.md          ← خطة الدرس ونصّه
-                ├── code/              ← الكود المعروض في الدرس
-                └── exercises.md       ← التمارين والحلول
+        ├── curriculum.json            ← مصدر الفهرس: كل الشباتر والدروس والمشاريع
+        ├── outline.md                 ← الفهرس الكامل (يُولَّد من curriculum.json)
+        ├── track/                     ← دليل المسار PDF ومصدره
+        └── 01-getting-started/        ← مجلد لكل شابتر
+            ├── theory/
+            │   └── 01-why-python-for-ai/   ← lesson.md، code/، exercises.md
+            ├── practice/
+            │   └── 01-setup/
+            └── project/                    ← brief.md، starter/، solution/
+```
+
+**تعديل الفهرس:** عدّل `curriculum.json`، ثم شغّل:
+```
+python3 courses/01-python-for-ai/track/build.py      # يحدّث outline.md و track.html
+node courses/01-python-for-ai/track/render.js        # يحدّث track.pdf
 ```
 
 ## تسمية الملفات

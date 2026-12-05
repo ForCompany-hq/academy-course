@@ -10,7 +10,7 @@ live in `ForCompany-hq/hq` (`CLAUDE.md`, `decisions/log.md`); those win if anyth
 - FOR Academy is the first unit to launch. Nothing is launched yet: no students, results or
   statistics. Never invent any.
 - First course: **Python as the first step into AI** (`courses/01-python-for-ai/`).
-  The outline is a draft until Mohammad marks it approved.
+  The outline (v0.2: 10 chapters, 30 theory, 22 practice, 10 projects) is a draft until Mohammad marks it approved.
 - Still open (do not present as decided): audience level, teaching dialect, free vs paid,
   delivery format, lesson length.
 
@@ -24,14 +24,19 @@ live in `ForCompany-hq/hq` (`CLAUDE.md`, `decisions/log.md`); those win if anyth
 Course and lesson folder names are **identical** here and in `academy-videos`.
 
 ## Structure
+Each course is split into **chapters**; each chapter has three parts: theory (`T`),
+practice (`P`) and one chapter project (`PR`). Episode codes: `03-T2`, `03-P1`, `03-PR`.
 ```
 courses/<NN-course-slug>/
-├── outline.md                 goals, audience, units, lesson list, project
-└── lessons/<NN-lesson-slug>/
-    ├── lesson.md              plan + script (from templates/lesson-plan.md)
-    ├── code/                  runnable examples shown in the lesson
-    └── exercises.md           practice + solutions
+├── curriculum.json            source of truth for chapters, lessons, projects
+├── outline.md                 generated index (do not hand-edit)
+├── track/                     build.py + render.js -> track.html -> track.pdf
+└── <NN-chapter-slug>/
+    ├── theory/<NN-slug>/      lesson.md, code/, exercises.md
+    ├── practice/<NN-slug>/    lesson.md, code/, exercises.md (levels + solutions)
+    └── project/               brief.md, starter/, solution/
 ```
+To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `node track/render.js`.
 
 ## Rules
 - File names: English, lowercase, hyphen-separated, two-digit numbering (`01-`), no spaces or Arabic.
