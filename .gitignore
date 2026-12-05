@@ -20,3 +20,6 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated slide HTML (source: <chapter>/slides.py)
+courses/*/slides/build/

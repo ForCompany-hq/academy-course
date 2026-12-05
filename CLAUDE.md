@@ -41,6 +41,13 @@ courses/<NN-course-slug>/
 ```
 To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `node track/render.js`.
 
+## Slides
+- Each episode has `slides.pdf` in its folder (1920×1080, LessonSlide style); each chapter has `slides-all.pdf`.
+- Source: `<chapter>/slides.py` (DECKS list). Engine: `courses/<course>/slides/engine.py` + `render.js`.
+  Slide types: cover, point, flow, code, terminal, compare, steps, summary, next. `[[phrase]]` = gold highlight
+  (one per slide), `backticks` = code. Every command and error message on a slide must be checked by running it.
+- Done so far: chapter 01 (8 decks, 91 slides).
+
 ## Rules
 - File names: English, lowercase, hyphen-separated, two-digit numbering (`01-`), no spaces or Arabic.
 - Lesson text is Arabic (right-to-left); may be colloquial. English technical terms stay in

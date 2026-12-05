@@ -45,6 +45,17 @@ python3 courses/01-python-for-ai/track/build.py      # يحدّث outline.md و 
 node courses/01-python-for-ai/track/render.js        # يحدّث track.pdf
 ```
 
+## الشرائح (slides)
+
+لكل حلقة ملف `slides.pdf` داخل مجلدها، بمقاس 16:9 وبهوية الأكاديمية، جاهز للعرض أثناء التسجيل. وفي مجلد كل شابتر ملف `slides-all.pdf` يجمع شرائح الشابتر كله للمراجعة.
+
+- نص الشرائح كلها في ملف واحد لكل شابتر: `courses/01-python-for-ai/<الشابتر>/slides.py`.
+- للتعديل: عدّل `slides.py`، ثم شغّل:
+```
+python3 courses/01-python-for-ai/slides/engine.py 01-engineer-setup
+node courses/01-python-for-ai/slides/render.js 01-engineer-setup
+```
+
 ## تسمية الملفات
 - إنجليزي، أحرف صغيرة، شرطات بين الكلمات: `02-variables-and-types`.
 - ترقيم بخانتين: `01-`، `02-`، `10-`.
