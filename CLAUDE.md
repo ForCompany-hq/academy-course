@@ -9,10 +9,13 @@ live in `ForCompany-hq/hq` (`CLAUDE.md`, `decisions/log.md`); those win if anyth
   scope go through him.
 - FOR Academy is the first unit to launch. Nothing is launched yet: no students, results or
   statistics. Never invent any.
-- First course: **Python as the first step into AI** (`courses/01-python-for-ai/`).
-  The outline (v0.2: 10 chapters, 30 theory, 22 practice, 10 projects) is a draft until Mohammad marks it approved.
-- Still open (do not present as decided): audience level, teaching dialect, free vs paid,
-  delivery format, lesson length.
+- First course: **Python and AI Engineering** (`courses/01-python-for-ai/`), a **paid** course: from zero
+  to a deployed AI app. Outline v0.3: 16 chapters in 4 phases (professional Python, software
+  engineering, data and ML, AI engineering), 66 theory, 46 practice, 16 projects. Draft until Mohammad approves it.
+- Because it is paid, depth matters: real engineering practice (Git, tests, CI, types), Arabic-specific
+  material, portfolio-grade projects. Never claim student numbers, job outcomes or comparisons we cannot back.
+- Still open (do not present as decided): price and platform, what subscribers get beyond video,
+  teaching dialect, lesson length, LLM provider.
 
 ## Related repos
 | Repo | What |

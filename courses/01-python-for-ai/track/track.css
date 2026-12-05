@@ -77,3 +77,27 @@ td.skills{font-size:8.5pt;color:var(--muted)}
 .tree{font-family:var(--mono);font-size:8.5pt;white-space:pre;direction:ltr;text-align:left;background:var(--raised);border:1px solid var(--line);padding:4mm 5mm;margin:6mm 0 3mm;line-height:1.7}
 .q{list-style:none} .q li{margin-bottom:2.5mm}
 .box{width:4mm;height:4mm;border:1.2px solid var(--bone);display:inline-block;vertical-align:middle;margin-left:3mm}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}
+.why{border-top:1px solid var(--ink);padding-top:2.5mm}
+.why h3{font-size:11.5pt;margin:1mm 0}
+.why p{font-size:9.5pt;color:var(--muted);line-height:1.7}
+.phase-nodes{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm}
+.phase{grid-template-columns:40mm 1fr}
+.rm-node{padding:2mm 3mm;gap:3mm}
+.rm-node .k{font-size:12pt;min-width:7mm}
+.rm-node .t{font-size:9.5pt}
+.rm-node .s{font-size:7.8pt}
+table.projects td{padding:1.3mm 2mm;font-size:9.5pt}
+table.projects .sum{font-size:8.3pt;line-height:1.5}
+table.lessons td{padding:1.4mm 2mm}
+.options{margin:3mm 5mm 0 0;color:#D9D5CA}
+.options li{font-size:9.5pt;line-height:1.7}
+.phase{grid-template-columns:48mm 1fr}
+.phase-nodes{align-content:start}
+table.lessons td{padding:1.1mm 2mm}
+.sec{margin:4mm 0 1mm}
+.goal{margin:4mm 0 2mm}
+.project-card{margin-top:5mm;padding:4.5mm 6mm}
+.ai-link{margin-top:4mm}
+.options li{font-size:9pt;line-height:1.6}
+.project-card p.closing{color:var(--gold);margin-top:2mm;font-size:10pt}

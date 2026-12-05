@@ -15,7 +15,7 @@
 
 | # | الكورس | المجلد | الحالة |
 | --- | --- | --- | --- |
-| 01 | بايثون: الخطوة الأولى نحو الذكاء الاصطناعي | `courses/01-python-for-ai/` | مسودة v0.2: 10 شباتر، 62 حلقة · الفهرس في `outline.md` · الدليل PDF في `track/track.pdf` |
+| 01 | بايثون وهندسة الذكاء الاصطناعي (مدفوع) | `courses/01-python-for-ai/` | مسودة v0.3: 16 شابتر في 4 مراحل، 128 حلقة · الفهرس في `outline.md` · الدليل PDF في `track/track.pdf` |
 
 ## ترتيب المجلدات
 
@@ -31,11 +31,11 @@ academy-course/
         ├── curriculum.json            ← مصدر الفهرس: كل الشباتر والدروس والمشاريع
         ├── outline.md                 ← الفهرس الكامل (يُولَّد من curriculum.json)
         ├── track/                     ← دليل المسار PDF ومصدره
-        └── 01-getting-started/        ← مجلد لكل شابتر
+        └── 01-engineer-setup/         ← مجلد لكل شابتر
             ├── theory/
-            │   └── 01-why-python-for-ai/   ← lesson.md، code/، exercises.md
+            │   └── 01-what-we-build/       ← lesson.md، code/، exercises.md
             ├── practice/
-            │   └── 01-setup/
+            │   └── 01-setup-python-uv-vscode/
             └── project/                    ← brief.md، starter/، solution/
 ```
 

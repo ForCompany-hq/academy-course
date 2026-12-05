@@ -28,10 +28,11 @@ def code(ch, kind, i=None):
 md = []
 md.append(f"# {course['number']} — {course['title']}")
 md.append(f"**{course['title_en']}**\n")
+md.append(f"{course['subtitle']}. كورس مدفوع.\n")
 md.append(f"> **الحالة: {course['status']} {course['version']}.** المسؤول عن اعتماد المنهج وتعديله: محمد.")
 md.append("> هذا الملف يُولَّد من `curriculum.json` بالأمر `python3 courses/01-python-for-ai/track/build.py`. عدّل `curriculum.json` ثم أعد التوليد، ولا تعدّل هذا الملف يدوياً.\n")
 md.append("## كيف ينقسم الكورس")
-md.append(f"{len(chapters)} شباتر في 3 مراحل. كل شابتر فيه ثلاثة أجزاء:\n")
+md.append(f"{len(chapters)} شابتر في {len(phases)} مراحل. كل شابتر فيه ثلاثة أجزاء:\n")
 md.append("| الجزء | الرمز | ماذا فيه |")
 md.append("| --- | --- | --- |")
 md.append("| شروحات نظرية | `T` | المفهوم والفكرة، مع أمثلة قصيرة |")
@@ -40,6 +41,13 @@ md.append("| مشروع الشابتر | `PR` | برنامج كامل يجمع �
 md.append(f"\nالمجموع: **{n_theory}** درساً نظرياً، **{n_practice}** درساً عملياً، **{n_projects}** مشاريع، أي **{n_total}** حلقة.\n")
 md.append("رمز كل حلقة: رقم الشابتر ثم نوعها ثم رقمها، مثل `03-T2` (الشابتر 03، الدرس النظري الثاني) و `03-PR` (مشروع الشابتر 03).\n")
 
+md.append("## لمن هذا الكورس")
+md += [f"- {a}" for a in data["audience"]]
+md.append("\n## ماذا يستطيع الطالب في النهاية")
+md += [f"- {o}" for o in data["outcomes"]]
+md.append("\n## لماذا يستحق الدفع")
+md += [f"- **{w['title']}:** {w['body']}" for w in data["why_paid"]]
+md.append("")
 md.append("## خارطة الطريق")
 for ph in phases:
     names = "، ".join(f"{c['n']} {c['title']}" for c in chapters if c["n"] in ph["chapters"])
@@ -59,6 +67,9 @@ for ch in chapters:
     pr = ch["project"]
     md.append(f"| `{code(ch, 'PR')}` | مشروع | **{pr['title']}** | {pr['summary']} | `project` |")
     md.append(f"\nالمهارات في المشروع: {'، '.join(pr['skills'])}. الربط بالـ AI: {ch['ai_link']}")
+    if pr.get("options"):
+        md.append("\nمسارات المشروع النهائي (يختار الطالب واحداً):")
+        md += [f"{i}. {o}" for i, o in enumerate(pr["options"], 1)]
 
 md.append("\n## ترتيب المجلدات")
 md.append("```")
@@ -66,9 +77,9 @@ md.append(f"courses/{course['slug']}/")
 md.append("├── curriculum.json        ← مصدر الفهرس (يُعدَّل هنا)")
 md.append("├── outline.md             ← هذا الملف (مولَّد)")
 md.append("├── track/                 ← دليل المسار PDF ومصدره")
-md.append("└── 01-getting-started/    ← مجلد لكل شابتر")
-md.append("    ├── theory/01-why-python-for-ai/     ← lesson.md، code/، exercises.md")
-md.append("    ├── practice/01-setup/")
+md.append("└── 01-engineer-setup/     ← مجلد لكل شابتر")
+md.append("    ├── theory/01-what-we-build/         ← lesson.md، code/، exercises.md")
+md.append("    ├── practice/01-setup-python-uv-vscode/")
 md.append("    └── project/                         ← brief.md، starter/، solution/")
 md.append("```")
 md.append("نفس المسارات بالضبط في `academy-videos`.\n")
@@ -107,9 +118,9 @@ pages.append(f"""
   <div class="row-between"><img src="assets/for-academy-bone.svg" style="height:9mm" alt="FOR Academy"><span class="label">COURSE {course['number']} · DRAFT {course['version'].upper()}</span></div>
   <div style="margin:auto 0">
     <div class="label" style="margin-bottom:8mm">INDEX AND ROADMAP</div>
-    <h1 style="font-size:38pt;line-height:1.3">بايثون:<br>الخطوة الأولى نحو<br>الذكاء الاصطناعي</h1>
+    <h1 style="font-size:40pt;line-height:1.3">{"<br>".join(e(t) for t in course["title_lines"])}</h1>
     <div style="margin-top:9mm"><span class="bar"></span></div>
-    <p style="margin-top:9mm;font-size:13pt;max-width:140mm;color:#D9D5CA">الفهرس الكامل وخارطة الطريق: {len(chapters)} شباتر، في كل شابتر شروحات نظرية وتطبيق عملي ومشروع.</p>
+    <p style="margin-top:9mm;font-size:13pt;max-width:140mm;color:#D9D5CA">{e(course["subtitle"])}. الفهرس الكامل وخارطة الطريق: {len(chapters)} شابتر في {len(phases)} مراحل.</p>
   </div>
   <div class="row-between" style="border-top:1px solid #34362F;padding-top:4mm">
     <span class="label">{len(chapters)} CHAPTERS · {n_theory} THEORY · {n_practice} PRACTICE · {n_projects} PROJECTS</span>
@@ -122,10 +133,10 @@ pages.append(f"""
 <section class="page">
   {head('01 · THE IDEA')}
   <h2>الفكرة</h2>
-  <p style="font-size:12.5pt;max-width:165mm">أول كورس في FOR Academy. نعلّم بايثون من الصفر، وكل شابتر مربوط بهدف واحد: أن يبني الطالب في النهاية أداة حقيقية تستخدم نموذج ذكاء اصطناعي.</p>
-  <p class="muted" style="margin-top:3mm;max-width:165mm">بايثون هنا ليست هدفاً بذاتها. هي الأداة التي سنبني بها كل شيء بعدها في الأكاديمية. لذلك ينتهي كل شابتر بسطر يقول أين سنحتاج ما تعلمناه مع الـ AI.</p>
+  <p style="font-size:12.5pt;max-width:165mm">أول كورس مدفوع في FOR Academy. يبدأ من أول سطر كود، وينتهي بتطبيق ذكاء اصطناعي منشور على الإنترنت، مبني بممارسات المهندسين المحترفين.</p>
+  <p class="muted" style="margin-top:3mm;max-width:165mm">ليس كورس «مقدمة». الطالب يمر بالمسار كاملاً: اللغة، ثم هندسة البرمجيات، ثم البيانات وتعلم الآلة، ثم هندسة تطبيقات الـ AI: RAG و Agents و Evals والنشر.</p>
 
-  <h2 style="margin-top:10mm">كيف ينقسم كل شابتر</h2>
+  <h2 style="margin-top:8mm">كيف ينقسم كل شابتر</h2>
   <div class="anatomy">
     <div class="part"><div class="label">T · THEORY</div><div class="t">شروحات نظرية</div><div class="s">المفهوم والفكرة، بأمثلة قصيرة وواضحة. لماذا نحتاجه وكيف يعمل.</div></div>
     <div class="arrow">←</div>
@@ -136,19 +147,28 @@ pages.append(f"""
   <p class="muted" style="font-size:10pt;margin-top:3mm">رمز كل حلقة: رقم الشابتر ثم النوع ثم الرقم. مثال: {lat('03-T2')} الدرس النظري الثاني في الشابتر 03، و {lat('03-PR')} مشروعه.</p>
 
   <div class="stats">
-    <div><div class="big">{len(chapters)}</div><div class="s">شباتر</div></div>
+    <div><div class="big">{len(chapters)}</div><div class="s">شابتر</div></div>
     <div><div class="big">{n_theory}</div><div class="s">درس نظري</div></div>
     <div><div class="big">{n_practice}</div><div class="s">درس عملي</div></div>
     <div><div class="big">{n_projects}</div><div class="s">مشاريع</div></div>
     <div><div class="big">{n_total}</div><div class="s">حلقة في المجموع</div></div>
   </div>
 
-  <div class="cols" style="margin-top:8mm">
-    <div class="card"><div class="label" style="margin-bottom:2mm">WHO IT IS FOR</div><h3>لمن (مقترح)</h3>
-      <ul class="clean"><li>مبتدئ لم يكتب كوداً، أو بدأ ولم يكمل.</li><li>يريد فهم الـ AI من جهة من يبنيه.</li><li>بدون رياضيات متقدمة.</li></ul></div>
-    <div class="card"><div class="label" style="margin-bottom:2mm">TOOLS</div><h3>الأدوات</h3>
-      <ul class="clean"><li>{lat('Python 3.12')} أو أحدث، و {lat('VS Code')}.</li><li>{lat('Google Colab')} بديل بدون تثبيت.</li><li>مفتاح {lat('API')} لنموذج لغوي في الشابتر 09.</li></ul></div>
-  </div>
+  <div class="card" style="margin-top:7mm"><div class="label" style="margin-bottom:2mm">WHO IT IS FOR</div><h3>لمن هذا الكورس (مقترح)</h3>
+    <ul class="clean">{''.join(f'<li>{e(a)}</li>' for a in data['audience'])}</ul></div>
+  {foot()}
+</section>""")
+
+# why paid + outcomes
+cards = "".join(f'<div class="why"><div class="label">{i:02d}</div><h3>{e(w["title"])}</h3><p>{e(w["body"])}</p></div>' for i, w in enumerate(data["why_paid"], 1))
+outs = "".join(f'<tr><td class="n">{i:02d}</td><td>{e(o)}</td></tr>' for i, o in enumerate(data["outcomes"], 1))
+pages.append(f"""
+<section class="page">
+  {head('02 · WHY IT IS WORTH IT')}
+  <h2>لماذا يستحق الدفع</h2>
+  <div class="why-grid">{cards}</div>
+  <h2 style="margin-top:8mm">في النهاية يستطيع الطالب أن:</h2>
+  <table>{outs}</table>
   {foot()}
 </section>""")
 
@@ -158,7 +178,7 @@ for ph in phases:
     chs = [c for c in chapters if c["n"] in ph["chapters"]]
     nodes = "".join(
         f'<div class="rm-node"><span class="k">{c["n"]}</span><div><div class="t">{e(c["title"])}</div>'
-        f'<div class="s">{len(c["theory"])} نظري · {len(c["practice"])} عملي · مشروع: {e(c["project"]["title"])}</div></div></div>'
+        f'<div class="s">{len(c["theory"])} نظري · {len(c["practice"])} عملي · {e(c["project"]["title"])}</div></div></div>'
         for c in chs)
     phase_html.append(f"""
     <div class="phase">
@@ -167,24 +187,28 @@ for ph in phases:
     </div>""")
 pages.append(f"""
 <section class="page grid-bg-light">
-  {head('02 · ROADMAP')}
+  {head('03 · ROADMAP')}
   <h2>خارطة الطريق</h2>
-  <p class="muted" style="max-width:165mm;margin-bottom:5mm">ثلاث مراحل بالترتيب. كل شابتر يبني على الذي قبله، وكل مشروع أكبر قليلاً من السابق.</p>
+  <p class="muted" style="max-width:165mm;margin-bottom:5mm">{len(phases)} مراحل بالترتيب. كل شابتر يبني على الذي قبله، وكثير من المشاريع تطوّر مشروعاً سابقاً بدل أن تبدأ من الصفر.</p>
   {''.join(phase_html)}
   {foot()}
 </section>""")
 
-# 4 projects ladder
-rows = "".join(
-    f'<tr><td class="n">{c["n"]}-PR</td><td><b>{e(c["project"]["title"])}</b> <span class="en">{e(c["project"]["title_en"])}</span><div class="sum">{e(c["project"]["summary"])}</div></td>'
-    f'<td class="skills">{"، ".join(e(s) for s in c["project"]["skills"])}</td></tr>'
-    for c in chapters)
-pages.append(f"""
+# 4 projects (split over two pages)
+def prow(c):
+    return (f'<tr><td class="n">{c["n"]}-PR</td><td><b>{e(c["project"]["title"])}</b> <span class="en">{e(c["project"]["title_en"])}</span>'
+            f'<div class="sum">{e(c["project"]["summary"])}</div></td>'
+            f'<td class="skills">{"، ".join(e(s) for s in c["project"]["skills"])}</td></tr>')
+half = (len(chapters) + 1) // 2
+for part, chunk in enumerate([chapters[:half], chapters[half:]], 1):
+    intro = (f'<p class="muted" style="max-width:165mm;margin-bottom:5mm">في نهاية كل شابتر مشروع يُرفع على GitHub. ينتهي الكورس والطالب يملك portfolio من {n_projects} مشروعاً، آخرها تطبيق منشور على الإنترنت.</p>'
+             if part == 1 else '')
+    pages.append(f"""
 <section class="page">
-  {head('03 · THE TEN PROJECTS')}
-  <h2>المشاريع العشرة</h2>
-  <p class="muted" style="max-width:165mm;margin-bottom:5mm">في نهاية كل شابتر مشروع. ينتهي الكورس والطالب يملك عشرة برامج تعمل، آخرها أداة ذكاء اصطناعي كاملة.</p>
-  <table class="projects"><tr><th style="width:15mm">الرمز</th><th>المشروع</th><th style="width:44mm">المهارات</th></tr>{rows}</table>
+  {head(f'04 · THE PROJECTS · {part}/2')}
+  <h2>المشاريع ({chunk[0]['n']}–{chunk[-1]['n']})</h2>
+  {intro}
+  <table class="projects"><tr><th style="width:15mm">الرمز</th><th>المشروع</th><th style="width:44mm">المهارات</th></tr>{''.join(prow(c) for c in chunk)}</table>
   {foot()}
 </section>""")
 
@@ -213,9 +237,10 @@ for ch in chapters:
     <h3 style="margin-top:2mm">{e(pr['title'])} <span class="en">{e(pr['title_en'])}</span></h3>
     <p>{e(pr['summary'])}</p>
     <div class="tags">{''.join(f'<span class="tag">{e(s)}</span>' for s in pr['skills'])}</div>
+    {('<ol class="options">' + ''.join(f'<li>{e(o)}</li>' for o in pr['options']) + '</ol><p class="closing">' + e(ch['ai_link']) + '</p>') if pr.get('options') else ''}
   </div>
 
-  <div class="ai-link"><span class="label">AI LINK</span><p>{e(ch['ai_link'])}</p></div>
+  {'' if pr.get('options') else f'<div class="ai-link"><span class="label">AI LINK</span><p>{e(ch["ai_link"])}</p></div>'}
   {foot()}
 </section>""")
 
@@ -261,7 +286,7 @@ pages.append(f"""
   <p style="color:#D9D5CA;max-width:165mm;margin-bottom:8mm">هذا الفهرس مسودة. القرار في المنهج لمحمد. هذه الأسئلة تحتاج جواباً قبل تسجيل أول حلقة أو أثناءه.</p>
   <ul class="q">{qs}</ul>
   <div style="margin-top:auto;margin-bottom:12mm"><div class="label" style="margin-bottom:4mm">NEXT</div>
-  <p style="font-size:14pt;font-weight:600">الخطوة التالية: نص الحلقة الأولى <span class="code" style="color:var(--gold)">01-T1 why-python-for-ai</span></p></div>
+  <p style="font-size:14pt;font-weight:600">الخطوة التالية: نص الحلقة الأولى <span class="code" style="color:var(--gold)">01-T1 what-we-build</span></p></div>
   {foot()}
 </section>""")
 
