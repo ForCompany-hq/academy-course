@@ -1,0 +1,1048 @@
+{
+ "course": {
+  "number": "01",
+  "slug": "01-python-for-ai",
+  "title": "بايثون وهندسة الذكاء الاصطناعي",
+  "title_lines": [
+   "بايثون",
+   "وهندسة الذكاء",
+   "الاصطناعي"
+  ],
+  "subtitle": "من أول سطر كود إلى تطبيق ذكاء اصطناعي منشور على الإنترنت",
+  "title_en": "Python and AI Engineering: from zero to a deployed AI app",
+  "version": "v0.3",
+  "status": "مسودة",
+  "paid": true,
+  "date": "2026-12-05"
+ },
+ "audience": [
+  "مبتدئ جاد يريد أن يصبح AI Engineer، ومستعد للالتزام بمشاريع حقيقية.",
+  "مبرمج بلغة أخرى أو محلل بيانات يريد الانتقال إلى بناء تطبيقات الذكاء الاصطناعي.",
+  "لا يشترط خبرة سابقة. الرياضيات بالحد الأدنى، وتُشرح عند الحاجة فقط."
+ ],
+ "outcomes": [
+  "يكتب كود بايثون احترافياً: type hints، اختبارات، Git، و CI.",
+  "يبني APIs بـ FastAPI ويتعامل مع البيانات بـ pandas و pydantic.",
+  "يفهم أساسيات تعلم الآلة ويدرّب نموذج تصنيف بـ scikit-learn ويقيّمه.",
+  "يبني تطبيقات LLM حقيقية: RAG على مستندات عربية، و Agents تستخدم أدوات.",
+  "يقيس جودة تطبيق الـ AI ويحميه من الهلوسة والـ prompt injection ويضبط تكلفته.",
+  "ينشر تطبيقه على الإنترنت بـ Docker، ويملك portfolio من مشاريع منشورة على GitHub."
+ ],
+ "why_paid": [
+  {
+   "title": "مشاريع portfolio حقيقية",
+   "body": "16 مشروعاً تراكمياً على GitHub، آخرها تطبيق منشور على الإنترنت يمكن عرضه في مقابلة عمل."
+  },
+  {
+   "title": "العربية في قلب الكورس",
+   "body": "تنظيف النص العربي، تصنيفه، والبحث فيه، و RAG على مستندات عربية. مشاكل لا تغطيها الكورسات الإنجليزية."
+  },
+  {
+   "title": "عادات المهندس من اليوم الأول",
+   "body": "Git و type hints و pytest و CI ليست فصلاً إضافياً في الآخر، بل جزء من كل مشروع."
+  },
+  {
+   "title": "هندسة AI، لا مجرد استخدام",
+   "body": "RAG، Agents، Evals، الأمان، والتكلفة. ما يحتاجه من يبني منتجاً، لا من يجرب أداة."
+  },
+  {
+   "title": "صادق في الحدود",
+   "body": "نشرح متى لا نستخدم الـ AI، وكيف نقيس إن كان التطبيق يعمل فعلاً قبل أن نقول إنه يعمل."
+  },
+  {
+   "title": "من الصفر إلى النشر",
+   "body": "مسار واحد متصل بدل كورسات متفرقة: لغة، ثم هندسة، ثم بيانات، ثم AI، ثم نشر."
+  }
+ ],
+ "phases": [
+  {
+   "n": 1,
+   "title": "أساس بايثون الاحترافي",
+   "title_en": "PROFESSIONAL PYTHON",
+   "chapters": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ],
+   "outcome": "يكتب برامج بايثون منظمة، ويستخدم Git من اليوم الأول، ويعالج النص العربي."
+  },
+  {
+   "n": 2,
+   "title": "هندسة البرمجيات",
+   "title_en": "SOFTWARE ENGINEERING",
+   "chapters": [
+    "05",
+    "06",
+    "07",
+    "08"
+   ],
+   "outcome": "يصمم الكود بالكلاسات، ويتحقق من البيانات، ويكتب الاختبارات، ويبني API."
+  },
+  {
+   "n": 3,
+   "title": "البيانات وتعلم الآلة",
+   "title_en": "DATA AND MACHINE LEARNING",
+   "chapters": [
+    "09",
+    "10"
+   ],
+   "outcome": "يحلل البيانات ويدرّب نموذج تعلم آلة ويقيّمه بأرقام صحيحة."
+  },
+  {
+   "n": 4,
+   "title": "هندسة تطبيقات الذكاء الاصطناعي",
+   "title_en": "AI ENGINEERING",
+   "chapters": [
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "outcome": "يبني تطبيقات LLM و RAG و Agents، ويقيسها، ويؤمّنها، وينشرها."
+  }
+ ],
+ "chapters": [
+  {
+   "n": "01",
+   "slug": "01-engineer-setup",
+   "title": "بيئة المهندس",
+   "title_en": "THE ENGINEER'S SETUP",
+   "goal": "يجهّز بيئة عمل كبيئة أي مهندس محترف، ويفهم كيف يعمل البرنامج، ويرفع أول كود على GitHub.",
+   "theory": [
+    {
+     "slug": "01-what-we-build",
+     "title": "ماذا سنبني في هذا الكورس",
+     "summary": "الخريطة كاملة، والمشروع النهائي المنشور، وما هو AI Engineer فعلاً."
+    },
+    {
+     "slug": "02-how-python-runs",
+     "title": "كيف يعمل البرنامج",
+     "summary": "الكود، المفسّر، الذاكرة، والفرق بين الكتابة والتشغيل."
+    },
+    {
+     "slug": "03-terminal-basics",
+     "title": "الطرفية للمبرمج",
+     "summary": "المسارات، الأوامر الأساسية، ومتغيرات البيئة."
+    },
+    {
+     "slug": "04-git-concepts",
+     "title": "Git و GitHub: لماذا وكيف",
+     "summary": "الـ commit، الـ branch، الـ remote، وتاريخ المشروع."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-setup-python-uv-vscode",
+     "title": "تثبيت Python و uv و VS Code",
+     "summary": "بيئة كاملة على Windows و Mac، وبيئة افتراضية لكل مشروع."
+    },
+    {
+     "slug": "02-first-program-and-errors",
+     "title": "أول برنامج وأول خطأ",
+     "summary": "تشغيل ملف، قراءة الـ traceback، والـ debugger في VS Code."
+    },
+    {
+     "slug": "03-first-repo",
+     "title": "أول مستودع على GitHub",
+     "summary": "init، commit، push، و README مكتوب جيداً."
+    }
+   ],
+   "project": {
+    "title": "ملف المطوّر",
+    "title_en": "Developer profile repo",
+    "summary": "مستودع GitHub شخصي فيه README احترافي وسكربت بايثون يطبع بطاقة تعريف. سيكون مكان كل مشاريع الكورس.",
+    "skills": [
+     "Git",
+     "GitHub",
+     "uv",
+     "Markdown"
+    ]
+   },
+   "ai_link": "كل مشروع AI حقيقي يبدأ بمستودع وبيئة نظيفة. من يتقن هذا يتجنب نصف مشاكل التشغيل لاحقاً."
+  },
+  {
+   "n": "02",
+   "slug": "02-python-core",
+   "title": "أساسيات اللغة بعمق",
+   "title_en": "PYTHON CORE",
+   "goal": "يتقن أنواع البيانات والتحكم في سير البرنامج، ويتعامل مع النص العربي و Unicode بثقة.",
+   "theory": [
+    {
+     "slug": "01-variables-and-types",
+     "title": "المتغيرات وأنواع البيانات",
+     "summary": "int، float، str، bool، None، والتحويل بينها."
+    },
+    {
+     "slug": "02-strings-and-unicode",
+     "title": "النصوص و Unicode",
+     "summary": "كيف تُخزَّن الحروف العربية، الترميز، والمشاكل الشائعة."
+    },
+    {
+     "slug": "03-conditions-and-logic",
+     "title": "الشروط والمنطق",
+     "summary": "if، match، والمنطق البولياني."
+    },
+    {
+     "slug": "04-loops",
+     "title": "الحلقات",
+     "summary": "for، while، range، enumerate، و zip."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-string-drills",
+     "title": "تمارين النصوص",
+     "summary": "تقطيع، بحث، استبدال، و f-strings على نصوص حقيقية."
+    },
+    {
+     "slug": "02-arabic-text-cleanup",
+     "title": "تنظيف النص العربي",
+     "summary": "إزالة التشكيل والتطويل، وتوحيد الهمزات والتاء المربوطة."
+    },
+    {
+     "slug": "03-logic-drills",
+     "title": "تمارين المنطق والحلقات",
+     "summary": "مسائل تفكير خوارزمي قصيرة بمستويات متدرجة."
+    }
+   ],
+   "project": {
+    "title": "مُطبِّع النص العربي",
+    "title_en": "Arabic text normalizer",
+    "summary": "أداة سطر أوامر تنظّف النص العربي وتوحّده، مع خيارات للمستخدم وإحصاءات عن التغييرات.",
+    "skills": [
+     "strings",
+     "Unicode",
+     "loops",
+     "CLI"
+    ]
+   },
+   "ai_link": "كل نموذج يتعامل مع العربية يحتاج تنظيف النص قبله. هذه الأداة سنستخدمها في مشاريع لاحقة."
+  },
+  {
+   "n": "03",
+   "slug": "03-data-structures",
+   "title": "هياكل البيانات والتفكير الخوارزمي",
+   "title_en": "DATA STRUCTURES",
+   "goal": "يختار هيكل البيانات المناسب، ويفهم تكلفة كل عملية، ويكتب حلولاً سريعة.",
+   "theory": [
+    {
+     "slug": "01-lists-and-tuples",
+     "title": "القوائم و tuples",
+     "summary": "الإضافة، الحذف، الترتيب، والتقطيع."
+    },
+    {
+     "slug": "02-dicts-and-sets",
+     "title": "القواميس و sets",
+     "summary": "البحث السريع، ولماذا القاموس هو شكل كل API."
+    },
+    {
+     "slug": "03-comprehensions-and-iterators",
+     "title": "comprehensions و iterators",
+     "summary": "كتابة مختصرة وواضحة، و generators للبيانات الكبيرة."
+    },
+    {
+     "slug": "04-complexity",
+     "title": "التكلفة والسرعة (Big-O بالبديهة)",
+     "summary": "لماذا بعض الكود بطيء، وكيف نقيس."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-sorting-and-searching",
+     "title": "الترتيب والبحث",
+     "summary": "sorted و key و lambda، والبحث في بيانات حقيقية."
+    },
+    {
+     "slug": "02-counting-and-grouping",
+     "title": "العدّ والتجميع",
+     "summary": "Counter و defaultdict على مقالات عربية."
+    },
+    {
+     "slug": "03-performance-lab",
+     "title": "مختبر الأداء",
+     "summary": "نقارن حلّين بـ timeit ونفهم الفرق."
+    }
+   ],
+   "project": {
+    "title": "محرك بحث مصغّر",
+    "title_en": "Mini search engine",
+    "summary": "يبني فهرساً معكوساً (inverted index) لمجموعة مقالات عربية ويرتّب النتائج حسب الصلة.",
+    "skills": [
+     "dicts",
+     "sets",
+     "Counter",
+     "complexity"
+    ]
+   },
+   "ai_link": "هذا هو البحث بالكلمات. في الشابتر 13 نبني البحث بالمعنى ونقارن بينهما."
+  },
+  {
+   "n": "04",
+   "slug": "04-functions-and-modules",
+   "title": "الدوال والـ modules والأخطاء",
+   "title_en": "FUNCTIONS, MODULES, ERRORS",
+   "goal": "ينظّم الكود في دوال و modules و package، ويتعامل مع الأخطاء والـ logging كمحترف.",
+   "theory": [
+    {
+     "slug": "01-functions",
+     "title": "الدوال",
+     "summary": "المعاملات، القيم المرجعة، args و kwargs."
+    },
+    {
+     "slug": "02-type-hints",
+     "title": "type hints",
+     "summary": "لماذا نكتب الأنواع، وكيف تساعد المحرر والفريق."
+    },
+    {
+     "slug": "03-closures-and-decorators",
+     "title": "closures و decorators",
+     "summary": "الدوال كقيم، وكيف تعمل @ التي ستراها في كل مكتبة."
+    },
+    {
+     "slug": "04-modules-and-packages",
+     "title": "modules و packages",
+     "summary": "تقسيم المشروع، و import، و pyproject.toml."
+    },
+    {
+     "slug": "05-exceptions-and-logging",
+     "title": "الأخطاء والـ logging",
+     "summary": "try و except، أخطاء مخصصة، و logging بدل print."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-refactor-to-functions",
+     "title": "إعادة هيكلة مشروع",
+     "summary": "نحوّل مُطبِّع النص إلى دوال مع type hints."
+    },
+    {
+     "slug": "02-build-a-cli",
+     "title": "بناء CLI حقيقي",
+     "summary": "argparse ثم typer: أوامر، خيارات، ورسائل مساعدة."
+    },
+    {
+     "slug": "03-debugging-lab",
+     "title": "مختبر تتبّع الأخطاء",
+     "summary": "خمسة أخطاء حقيقية نقرأها ونصلحها بالـ debugger."
+    }
+   ],
+   "project": {
+    "title": "حزمة أدوات النص العربي",
+    "title_en": "Arabic text toolkit package",
+    "summary": "مشاريع الشابترين 02 و 03 في package واحدة قابلة للتثبيت بـ pip، بـ CLI و logging وأخطاء واضحة.",
+    "skills": [
+     "packages",
+     "typer",
+     "type hints",
+     "logging"
+    ]
+   },
+   "ai_link": "كل مكتبات الـ AI مبنية بهذه الطريقة. بعد هذا الشابتر يقرأ الطالب كودها ولا يخاف منه."
+  },
+  {
+   "n": "05",
+   "slug": "05-oop",
+   "title": "البرمجة الكائنية والتصميم",
+   "title_en": "OBJECTS AND DESIGN",
+   "goal": "يصمم الكود بالكلاسات بشكل نظيف، ويعرف متى يستخدمها ومتى لا.",
+   "theory": [
+    {
+     "slug": "01-classes-and-objects",
+     "title": "الكلاسات والكائنات",
+     "summary": "init، الخصائص، والـ methods."
+    },
+    {
+     "slug": "02-dataclasses",
+     "title": "dataclasses",
+     "summary": "كلاسات البيانات بأقل كود."
+    },
+    {
+     "slug": "03-inheritance-vs-composition",
+     "title": "الوراثة مقابل التركيب",
+     "summary": "متى نرث ومتى نركّب، و Protocols."
+    },
+    {
+     "slug": "04-dunder-methods",
+     "title": "الـ dunder methods",
+     "summary": "repr و eq و len و iter: كيف تتصرف كائناتك كأنها مدمجة."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-model-a-domain",
+     "title": "نمذجة نظام حقيقي",
+     "summary": "نحوّل وصف نظام حجوزات إلى كلاسات."
+    },
+    {
+     "slug": "02-read-library-code",
+     "title": "قراءة كود مكتبة حقيقية",
+     "summary": "نفتح SDK لنموذج لغوي ونفهم كلاساته."
+    }
+   ],
+   "project": {
+    "title": "نظام الحجوزات",
+    "title_en": "Booking system",
+    "summary": "نظام حجز مواعيد لعيادة أو صالون: عملاء، مواعيد، تعارضات، وقواعد إلغاء، بتصميم كائني نظيف.",
+    "skills": [
+     "classes",
+     "dataclasses",
+     "composition",
+     "exceptions"
+    ]
+   },
+   "ai_link": "أي SDK لنموذج لغوي هو كلاسات. والـ Agent الذي سنبنيه في الشابتر 14 سيكون كلاساً."
+  },
+  {
+   "n": "06",
+   "slug": "06-files-and-validation",
+   "title": "الملفات والبيانات والتحقق",
+   "title_en": "FILES, DATA, VALIDATION",
+   "goal": "يقرأ البيانات من أي صيغة، ويتحقق من صحتها قبل أن يثق بها، ويحفظها بأمان.",
+   "theory": [
+    {
+     "slug": "01-files-and-paths",
+     "title": "الملفات و pathlib",
+     "summary": "القراءة، الكتابة، المسارات، و with."
+    },
+    {
+     "slug": "02-csv-json-and-more",
+     "title": "CSV و JSON و PDF",
+     "summary": "أشهر الصيغ، واستخراج النص من ملفات PDF."
+    },
+    {
+     "slug": "03-pydantic",
+     "title": "التحقق من البيانات بـ pydantic",
+     "summary": "تعريف شكل البيانات ورفض الخاطئ منها."
+    },
+    {
+     "slug": "04-config-and-secrets",
+     "title": "الإعدادات والأسرار",
+     "summary": "ملفات .env، و pydantic-settings، ولماذا لا يوضع مفتاح في الكود."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-messy-csv",
+     "title": "ملف CSV فوضوي",
+     "summary": "تنظيف بيانات حقيقية فيها أخطاء وقيم ناقصة."
+    },
+    {
+     "slug": "02-pdf-extraction",
+     "title": "استخراج النص من PDF عربي",
+     "summary": "المشاكل الحقيقية وحلولها."
+    },
+    {
+     "slug": "03-validate-with-pydantic",
+     "title": "حماية البرنامج بـ pydantic",
+     "summary": "نتحقق من كل مدخل قبل معالجته."
+    }
+   ],
+   "project": {
+    "title": "معالج الفواتير",
+    "title_en": "Invoice processor",
+    "summary": "يقرأ فواتير من ملفات CSV و JSON، ويتحقق منها بـ pydantic، ويرفض الخاطئ مع السبب، ويُخرج تقريراً شهرياً.",
+    "skills": [
+     "pathlib",
+     "pydantic",
+     "CSV / JSON",
+     ".env"
+    ]
+   },
+   "ai_link": "في الشابتر 12 سنجعل النموذج اللغوي يستخرج نفس هذه البيانات من نص حر، و pydantic هي التي تتحقق من رده."
+  },
+  {
+   "n": "07",
+   "slug": "07-testing-and-quality",
+   "title": "الاختبار وجودة الكود",
+   "title_en": "TESTING AND QUALITY",
+   "goal": "يكتب اختبارات تحمي الكود، ويضبط أدوات الجودة، ويشغّلها تلقائياً مع كل رفع.",
+   "theory": [
+    {
+     "slug": "01-why-tests",
+     "title": "لماذا نختبر",
+     "summary": "أنواع الاختبارات، وما الذي يستحق الاختبار."
+    },
+    {
+     "slug": "02-pytest",
+     "title": "pytest",
+     "summary": "الاختبارات، الـ fixtures، و parametrize."
+    },
+    {
+     "slug": "03-mocking",
+     "title": "عزل الخدمات الخارجية (mocking)",
+     "summary": "اختبار كود يتصل بـ API بدون أن يتصل فعلاً."
+    },
+    {
+     "slug": "04-lint-format-types",
+     "title": "ruff و pyright",
+     "summary": "تنسيق الكود وفحصه وفحص الأنواع تلقائياً."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-test-existing-project",
+     "title": "اختبار مشروع موجود",
+     "summary": "نكتب اختبارات لنظام الحجوزات ونكتشف أخطاءه."
+    },
+    {
+     "slug": "02-tdd-kata",
+     "title": "TDD عملياً",
+     "summary": "نبني ميزة جديدة بالاختبار أولاً."
+    },
+    {
+     "slug": "03-github-actions",
+     "title": "CI بـ GitHub Actions",
+     "summary": "تشغيل الاختبارات والفحص مع كل push."
+    }
+   ],
+   "project": {
+    "title": "معالج الفواتير بجودة إنتاج",
+    "title_en": "Production-grade invoice processor",
+    "summary": "تغطية اختبارات لمعالج الفواتير، و ruff و pyright، و CI على GitHub يمنع دمج كود مكسور.",
+    "skills": [
+     "pytest",
+     "mocking",
+     "ruff",
+     "GitHub Actions"
+    ]
+   },
+   "ai_link": "مخرجات النموذج اللغوي غير ثابتة. من تعلّم الاختبار هنا جاهز لتعلّم الـ Evals في الشابتر 15."
+  },
+  {
+   "n": "08",
+   "slug": "08-apis-and-fastapi",
+   "title": "الـ APIs: الاستهلاك والبناء",
+   "title_en": "APIs AND FASTAPI",
+   "goal": "يتصل بأي خدمة على الإنترنت بشكل موثوق، ويبني API خاصاً به.",
+   "theory": [
+    {
+     "slug": "01-http",
+     "title": "HTTP كما يحتاجه المهندس",
+     "summary": "الطلب والرد، الـ methods، الـ status codes، والـ headers."
+    },
+    {
+     "slug": "02-auth-and-limits",
+     "title": "المصادقة والحدود",
+     "summary": "مفاتيح API، الـ rate limits، الـ timeouts، وإعادة المحاولة."
+    },
+    {
+     "slug": "03-async",
+     "title": "async و await",
+     "summary": "تنفيذ طلبات كثيرة في وقت واحد، ومتى يفيد ذلك."
+    },
+    {
+     "slug": "04-fastapi",
+     "title": "بناء API بـ FastAPI",
+     "summary": "الـ endpoints، التحقق بـ pydantic، والتوثيق التلقائي."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-httpx-client",
+     "title": "عميل API موثوق",
+     "summary": "httpx مع retries و timeouts ومعالجة أخطاء."
+    },
+    {
+     "slug": "02-async-fetching",
+     "title": "جلب متوازٍ",
+     "summary": "مئة طلب في ثوانٍ بدل دقائق."
+    },
+    {
+     "slug": "03-first-fastapi-service",
+     "title": "أول خدمة FastAPI",
+     "summary": "API لنظام الحجوزات مع اختبارات."
+    }
+   ],
+   "project": {
+    "title": "خدمة تجميع البيانات",
+    "title_en": "Data aggregator API",
+    "summary": "خدمة FastAPI تجمع أسعار العملات والطقس من APIs عامة بالتوازي، مع cache واختبارات وتوثيق.",
+    "skills": [
+     "httpx",
+     "async",
+     "FastAPI",
+     "caching"
+    ]
+   },
+   "ai_link": "النموذج اللغوي API. والتطبيق الذي سننشره في النهاية خدمة FastAPI."
+  },
+  {
+   "n": "09",
+   "slug": "09-data-analysis",
+   "title": "تحليل البيانات",
+   "title_en": "DATA ANALYSIS",
+   "goal": "يحوّل بيانات خام إلى إجابات ورسوم واضحة بـ numpy و pandas.",
+   "theory": [
+    {
+     "slug": "01-numpy",
+     "title": "numpy",
+     "summary": "المصفوفات والعمليات السريعة، ولماذا كل ML مبني عليها."
+    },
+    {
+     "slug": "02-pandas-basics",
+     "title": "pandas: الأساسيات",
+     "summary": "DataFrame، الفلترة، والأعمدة."
+    },
+    {
+     "slug": "03-pandas-grouping-joining",
+     "title": "pandas: التجميع والدمج",
+     "summary": "groupby، merge، و pivot."
+    },
+    {
+     "slug": "04-visualization",
+     "title": "الرسوم البيانية",
+     "summary": "matplotlib: اختيار الرسم الصحيح للسؤال."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-clean-real-dataset",
+     "title": "تنظيف بيانات حقيقية",
+     "summary": "قيم ناقصة، أنواع خاطئة، وتكرار."
+    },
+    {
+     "slug": "02-answer-business-questions",
+     "title": "الإجابة عن أسئلة عمل",
+     "summary": "عشرة أسئلة حقيقية، والإجابة عنها بالكود."
+    }
+   ],
+   "project": {
+    "title": "تقرير تحليلي",
+    "title_en": "Analysis report",
+    "summary": "تحليل كامل لمجموعة بيانات عامة، بنتائج ورسوم في notebook منشور، وملخص مكتوب لغير المبرمجين.",
+    "skills": [
+     "numpy",
+     "pandas",
+     "matplotlib",
+     "Jupyter"
+    ]
+   },
+   "ai_link": "تدريب النماذج وتقييمها يبدأ دائماً بفهم البيانات. هذا ما نفعله قبل أي ML."
+  },
+  {
+   "n": "10",
+   "slug": "10-machine-learning",
+   "title": "أساسيات تعلم الآلة",
+   "title_en": "MACHINE LEARNING FOUNDATIONS",
+   "goal": "يفهم كيف تتعلم الآلة، ويدرّب نموذجاً ويقيّمه بصدق، ويعرف أين يخطئ.",
+   "theory": [
+    {
+     "slug": "01-what-is-ml",
+     "title": "ما هو تعلم الآلة",
+     "summary": "التعلم من الأمثلة، الـ supervised و unsupervised."
+    },
+    {
+     "slug": "02-train-test-and-overfitting",
+     "title": "التدريب والاختبار والـ overfitting",
+     "summary": "لماذا ينجح النموذج في التدريب ويفشل في الواقع."
+    },
+    {
+     "slug": "03-metrics",
+     "title": "مقاييس التقييم",
+     "summary": "accuracy، precision، recall، ومتى يكذب كل منها."
+    },
+    {
+     "slug": "04-text-as-numbers",
+     "title": "النص كأرقام",
+     "summary": "من bag-of-words و TF-IDF إلى الـ embeddings."
+    },
+    {
+     "slug": "05-neural-networks-intuition",
+     "title": "الشبكات العصبية بالبديهة",
+     "summary": "ما الذي يحدث داخل النموذج، بدون معادلات ثقيلة."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-first-model",
+     "title": "أول نموذج بـ scikit-learn",
+     "summary": "انحدار وتصنيف على بيانات بسيطة."
+    },
+    {
+     "slug": "02-pipelines-and-tuning",
+     "title": "pipelines وضبط المعاملات",
+     "summary": "cross-validation و grid search."
+    },
+    {
+     "slug": "03-error-analysis",
+     "title": "تحليل الأخطاء",
+     "summary": "ننظر في ما أخطأ فيه النموذج ولماذا."
+    }
+   ],
+   "project": {
+    "title": "مصنّف المراجعات العربية",
+    "title_en": "Arabic review classifier",
+    "summary": "نموذج يصنّف مراجعات عربية إلى إيجابي وسلبي ومحايد، بتقييم صادق ومقارنة بين طريقتين، ثم يُقدَّم عبر FastAPI.",
+    "skills": [
+     "scikit-learn",
+     "TF-IDF",
+     "metrics",
+     "FastAPI"
+    ]
+   },
+   "ai_link": "في الشابتر 12 نحل نفس المسألة بنموذج لغوي ونقارن: الدقة، التكلفة، والسرعة."
+  },
+  {
+   "n": "11",
+   "slug": "11-llms-inside",
+   "title": "النماذج اللغوية من الداخل",
+   "title_en": "HOW LLMs WORK",
+   "goal": "يفهم كيف يعمل النموذج اللغوي فهماً صحيحاً، ويختار النموذج المناسب لكل مهمة.",
+   "theory": [
+    {
+     "slug": "01-from-ml-to-llms",
+     "title": "من تعلم الآلة إلى النماذج اللغوية",
+     "summary": "الـ transformers والتدريب المسبق، بلا مبالغة."
+    },
+    {
+     "slug": "02-tokens-and-context",
+     "title": "الـ tokens والسياق",
+     "summary": "لماذا تكلف العربية tokens أكثر، وحدود نافذة السياق."
+    },
+    {
+     "slug": "03-sampling",
+     "title": "كيف يختار النموذج الكلمة التالية",
+     "summary": "الاحتمالات، temperature، ولماذا يختلف الرد كل مرة."
+    },
+    {
+     "slug": "04-choosing-a-model",
+     "title": "اختيار النموذج",
+     "summary": "مغلق أم مفتوح، كبير أم صغير، والتكلفة مقابل الجودة."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-tokenizer-lab",
+     "title": "مختبر الـ tokenizer",
+     "summary": "نعدّ tokens نص عربي وإنجليزي ونقارن التكلفة."
+    },
+    {
+     "slug": "02-local-model",
+     "title": "تشغيل نموذج مفتوح محلياً",
+     "summary": "نموذج صغير على الجهاز بدون إنترنت."
+    }
+   ],
+   "project": {
+    "title": "مقارن النماذج",
+    "title_en": "Model comparison report",
+    "summary": "يشغّل نفس المهام العربية على عدة نماذج ويقارن الجودة والسرعة والتكلفة في تقرير.",
+    "skills": [
+     "tokenizers",
+     "LLM APIs",
+     "pandas",
+     "benchmarking"
+    ]
+   },
+   "ai_link": "من يفهم الـ tokens والسياق يكتب تطبيقات أرخص وأدق. هذا أساس كل ما بعده."
+  },
+  {
+   "n": "12",
+   "slug": "12-llm-apps",
+   "title": "بناء تطبيقات LLM",
+   "title_en": "BUILDING WITH LLMs",
+   "goal": "يستدعي النماذج من الكود باحتراف: prompts قوية، مخرجات منظمة، streaming، وتحكم في التكلفة.",
+   "theory": [
+    {
+     "slug": "01-prompt-engineering",
+     "title": "هندسة الـ prompt",
+     "summary": "التعليمات، السياق، الأمثلة، والتفكير خطوة بخطوة."
+    },
+    {
+     "slug": "02-structured-outputs",
+     "title": "المخرجات المنظمة",
+     "summary": "JSON و pydantic: رد يمكن للكود أن يثق به."
+    },
+    {
+     "slug": "03-conversation-and-memory",
+     "title": "المحادثة والذاكرة",
+     "summary": "system prompt، تاريخ المحادثة، وتلخيص ما قبلها."
+    },
+    {
+     "slug": "04-cost-and-latency",
+     "title": "التكلفة والسرعة",
+     "summary": "streaming، caching، و batching."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-first-llm-call",
+     "title": "أول استدعاء من بايثون",
+     "summary": "SDK رسمي، مفاتيح آمنة، ومعالجة أخطاء."
+    },
+    {
+     "slug": "02-extraction-with-pydantic",
+     "title": "استخراج البيانات بـ pydantic",
+     "summary": "نستخرج بيانات الفواتير من نص حر."
+    },
+    {
+     "slug": "03-streaming-chat",
+     "title": "محادثة بالـ streaming",
+     "summary": "رد يظهر كلمة بكلمة مع حساب التكلفة."
+    }
+   ],
+   "project": {
+    "title": "المساعد الذكي للفواتير",
+    "title_en": "Smart invoice assistant",
+    "summary": "يستقبل فاتورة كنص أو PDF، يستخرج بياناتها بنموذج لغوي، يتحقق منها، ويقارن بمصنّف الشابتر 10 في مهمة التصنيف.",
+    "skills": [
+     "prompting",
+     "structured outputs",
+     "pydantic",
+     "streaming"
+    ]
+   },
+   "ai_link": "هنا يتحول الطالب من مستخدم للـ AI إلى من يبني به."
+  },
+  {
+   "n": "13",
+   "slug": "13-embeddings-and-rag",
+   "title": "الـ Embeddings و RAG",
+   "title_en": "EMBEDDINGS AND RAG",
+   "goal": "يبني نظاماً يجيب عن الأسئلة من مستندات الشركة، مع مصادر، وبالعربية.",
+   "theory": [
+    {
+     "slug": "01-embeddings",
+     "title": "الـ embeddings",
+     "summary": "تحويل المعنى إلى أرقام، والتشابه بين النصوص."
+    },
+    {
+     "slug": "02-vector-search",
+     "title": "البحث المتجهي",
+     "summary": "قواعد البيانات المتجهية، ومقارنة بمحرك البحث من الشابتر 03."
+    },
+    {
+     "slug": "03-rag-architecture",
+     "title": "معمارية RAG",
+     "summary": "التقطيع، الاسترجاع، الـ reranking، والإجابة بمصادر."
+    },
+    {
+     "slug": "04-arabic-rag-challenges",
+     "title": "تحديات RAG بالعربية",
+     "summary": "اللهجات، التشكيل، والنماذج التي تفهم العربية جيداً."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-semantic-search",
+     "title": "بحث بالمعنى",
+     "summary": "embeddings على مقالات عربية وبحث دلالي."
+    },
+    {
+     "slug": "02-chunking-lab",
+     "title": "مختبر التقطيع",
+     "summary": "نجرّب طرق تقطيع مختلفة ونقيس أثرها."
+    },
+    {
+     "slug": "03-rag-end-to-end",
+     "title": "RAG من البداية للنهاية",
+     "summary": "من ملفات PDF إلى إجابة مع ذكر المصدر."
+    },
+    {
+     "slug": "04-hybrid-search",
+     "title": "البحث الهجين",
+     "summary": "نجمع البحث بالكلمات والبحث بالمعنى."
+    }
+   ],
+   "project": {
+    "title": "اسأل مستنداتك",
+    "title_en": "Ask your documents",
+    "summary": "نظام RAG على مجموعة مستندات عربية حقيقية، يجيب بمصادر دقيقة، ويقول «لا أعرف» حين لا يجد الجواب.",
+    "skills": [
+     "embeddings",
+     "vector DB",
+     "RAG",
+     "citations"
+    ]
+   },
+   "ai_link": "RAG من أكثر الأنماط استخداماً في تطبيقات الشركات: مساعد يعرف بيانات الشركة."
+  },
+  {
+   "n": "14",
+   "slug": "14-tools-and-agents",
+   "title": "الأدوات و Agents",
+   "title_en": "TOOLS AND AGENTS",
+   "goal": "يبني Agent يستخدم أدوات حقيقية لإنجاز مهام من عدة خطوات، ويعرف حدوده.",
+   "theory": [
+    {
+     "slug": "01-tool-calling",
+     "title": "استدعاء الأدوات (tool calling)",
+     "summary": "كيف يطلب النموذج تشغيل دالة من كودك."
+    },
+    {
+     "slug": "02-agent-loop",
+     "title": "حلقة الـ Agent",
+     "summary": "التفكير، التنفيذ، الملاحظة، والتكرار."
+    },
+    {
+     "slug": "03-mcp",
+     "title": "MCP: ربط النماذج بالأنظمة",
+     "summary": "البروتوكول المفتوح لربط الأدوات والبيانات."
+    },
+    {
+     "slug": "04-when-agents-fail",
+     "title": "متى تفشل الـ Agents",
+     "summary": "الحلقات اللانهائية، الأخطاء المتراكمة، ومتى يكفي workflow بسيط."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-first-tool",
+     "title": "أول أداة",
+     "summary": "نعطي النموذج دالة حاسبة ودالة طقس."
+    },
+    {
+     "slug": "02-agent-from-scratch",
+     "title": "Agent من الصفر",
+     "summary": "حلقة كاملة بدون framework لنفهم ما يحدث."
+    },
+    {
+     "slug": "03-build-an-mcp-server",
+     "title": "بناء MCP server",
+     "summary": "نعرض نظام الحجوزات كأدوات لأي نموذج."
+    }
+   ],
+   "project": {
+    "title": "Agent المواعيد",
+    "title_en": "Booking agent",
+    "summary": "Agent يحجز ويعدّل ويلغي مواعيد في نظام الشابتر 05 بالمحادثة، مع تأكيد قبل أي إجراء وحدود واضحة.",
+    "skills": [
+     "tool calling",
+     "agent loop",
+     "MCP",
+     "guardrails"
+    ]
+   },
+   "ai_link": "الـ Agents اتجاه الصناعة الآن، ومعرفة حدودها لا تقل أهمية عن بنائها."
+  },
+  {
+   "n": "15",
+   "slug": "15-evals-and-safety",
+   "title": "التقييم والأمان والمراقبة",
+   "title_en": "EVALS, SAFETY, OBSERVABILITY",
+   "goal": "يقيس جودة تطبيق الـ AI بأرقام، ويحميه من الهجمات، ويراقبه بعد النشر.",
+   "theory": [
+    {
+     "slug": "01-why-evals",
+     "title": "لماذا الـ Evals",
+     "summary": "كيف نعرف أن التطبيق تحسّن، لا أنه يبدو أفضل فقط."
+    },
+    {
+     "slug": "02-building-eval-sets",
+     "title": "بناء مجموعة تقييم",
+     "summary": "أمثلة ذهبية، و LLM-as-judge، وحدوده."
+    },
+    {
+     "slug": "03-security",
+     "title": "الأمان",
+     "summary": "prompt injection، تسريب البيانات، والصلاحيات."
+    },
+    {
+     "slug": "04-observability",
+     "title": "المراقبة بعد النشر",
+     "summary": "تسجيل الطلبات، التكلفة، والأخطاء."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-eval-the-rag",
+     "title": "تقييم نظام RAG",
+     "summary": "نقيس دقة الاسترجاع والإجابة لمشروع الشابتر 13."
+    },
+    {
+     "slug": "02-red-team-your-agent",
+     "title": "اختراق الـ Agent",
+     "summary": "نهاجم Agent المواعيد ونصلح الثغرات."
+    }
+   ],
+   "project": {
+    "title": "لوحة جودة RAG",
+    "title_en": "RAG quality harness",
+    "summary": "مجموعة تقييم و CI يشغّلها مع كل تعديل، وتقرير يوضح أثر كل تحسين على الجودة والتكلفة.",
+    "skills": [
+     "evals",
+     "LLM-as-judge",
+     "security",
+     "CI"
+    ]
+   },
+   "ai_link": "هذا ما يفصل الديمو عن المنتج، وهي خطوة يتخطاها كثيرون."
+  },
+  {
+   "n": "16",
+   "slug": "16-deploy-and-capstone",
+   "title": "النشر والمشروع النهائي",
+   "title_en": "DEPLOYMENT AND CAPSTONE",
+   "goal": "ينشر تطبيق AI كاملاً على الإنترنت، ويقدّمه كمشروع portfolio.",
+   "theory": [
+    {
+     "slug": "01-from-spec-to-product",
+     "title": "من المشكلة إلى المواصفات",
+     "summary": "تحديد ماذا نبني ولمن، وكيف نقيس النجاح."
+    },
+    {
+     "slug": "02-docker",
+     "title": "Docker",
+     "summary": "تغليف التطبيق ليعمل في أي مكان."
+    },
+    {
+     "slug": "03-deployment",
+     "title": "النشر",
+     "summary": "خيارات الاستضافة، الأسرار، والتكلفة الشهرية."
+    },
+    {
+     "slug": "04-ui-for-ai-apps",
+     "title": "واجهة سريعة لتطبيق AI",
+     "summary": "Streamlit أو Gradio فوق خدمة FastAPI."
+    }
+   ],
+   "practice": [
+    {
+     "slug": "01-dockerize",
+     "title": "Docker عملياً",
+     "summary": "نغلّف مشروع الشابتر 13."
+    },
+    {
+     "slug": "02-deploy",
+     "title": "النشر خطوة بخطوة",
+     "summary": "من الجهاز إلى رابط يعمل على الإنترنت."
+    },
+    {
+     "slug": "03-capstone-build",
+     "title": "بناء المشروع النهائي",
+     "summary": "حلقات متابعة: التخطيط، البناء، التقييم، والتحسين."
+    },
+    {
+     "slug": "04-demo-and-portfolio",
+     "title": "العرض والـ portfolio",
+     "summary": "README، فيديو عرض قصير، وكيف تقدّم المشروع في مقابلة."
+    }
+   ],
+   "project": {
+    "title": "المشروع النهائي: تطبيق AI منشور",
+    "title_en": "Capstone: a deployed AI app",
+    "summary": "تطبيق كامل منشور على الإنترنت: FastAPI و RAG أو Agent، باختبارات و Evals و Docker وواجهة، يختاره الطالب من ثلاثة مسارات.",
+    "skills": [
+     "كل ما سبق"
+    ],
+    "options": [
+     "مساعد خدمة عملاء يجيب من وثائق شركة، ويحوّل إلى موظف حين لا يعرف.",
+     "خط معالجة مستندات عربية: يستخرج البيانات من الفواتير والعقود ويصنّفها ويصدّرها.",
+     "Agent معرفة داخلي يبحث في مستندات الفريق ويجهّز ملخصات وتقارير."
+    ]
+   },
+   "ai_link": "ينتهي الكورس والطالب يملك تطبيقاً يعمل، لا شهادة فقط."
+  }
+ ],
+ "open_questions": [
+  "السعر وطريقة الدفع، والمنصة التي يُباع عليها الكورس.",
+  "هل تكون المرحلة 1 مجانية على يوتيوب كمدخل للكورس المدفوع.",
+  "ماذا يحصل عليه المشترك فوق الفيديو: مراجعة كود للمشاريع، مجتمع، جلسات مباشرة، شهادة.",
+  "لهجة الشرح، وطول الحلقة المستهدف.",
+  "مزوّد النموذج اللغوي الأساسي في المرحلة 4، وخيار مجاني أو محلي للطالب.",
+  "هل يُقسَّم الكورس إلى مستويين يُباعان منفصلين (المرحلتان 1 و 2، ثم 3 و 4).",
+  "المسار النهائي للمشاريع: هل يُسلِّم الطالب مشاريعه للمراجعة، ومن يراجعها."
+ ]
+}

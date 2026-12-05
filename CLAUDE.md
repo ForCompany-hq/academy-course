@@ -41,12 +41,17 @@ courses/<NN-course-slug>/
 ```
 To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `node track/render.js`.
 
-## Slides
-- Each episode has `slides.pdf` in its folder (1920×1080, LessonSlide style); each chapter has `slides-all.pdf`.
-- Source: `<chapter>/slides.py` (DECKS list). Engine: `courses/<course>/slides/engine.py` + `render.js`.
-  Slide types: cover, point, flow, code, terminal, compare, steps, summary, next. `[[phrase]]` = gold highlight
-  (one per slide), `backticks` = code. Every command and error message on a slide must be checked by running it.
-- Done so far: chapter 01 (8 decks, 91 slides).
+## Slides (Remotion studio)
+- Source text: `<chapter>/slides.py` (DECKS list). `python3 studio/scripts/export_data.py` writes it to
+  `studio/src/data/` (with `curriculum.json`). Render: `cd studio && node scripts/render.mjs <code|roadmap>`
+  gives `out/<chapter>/<code>.mp4` and `<code>-slides.pdf`; copy the PDF to the episode folder as `slides.pdf`.
+- Slide types: cover, point, cards, flow, code, terminal, compare, steps, stats, roadmap, summary, next.
+  Bullets may be `(icon, text)`, flow/steps items `(head, desc, icon)`; icons are lucide-react names.
+  `[[phrase]]` = gold highlight (one per slide), `backticks` = code.
+  Every command and error message on a slide must be checked by running it.
+- Motion follows the brand: short eased entrances, lines drawn, typing code, no bounce or parallax.
+- Done: 01-T1 and the course roadmap in the new style. Other chapter-01 decks have text, not yet rendered.
+- MP4s never go in this repo (`studio/out/` is ignored).
 
 ## Rules
 - File names: English, lowercase, hyphen-separated, two-digit numbering (`01-`), no spaces or Arabic.

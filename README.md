@@ -45,16 +45,20 @@ python3 courses/01-python-for-ai/track/build.py      # يحدّث outline.md و 
 node courses/01-python-for-ai/track/render.js        # يحدّث track.pdf
 ```
 
-## الشرائح (slides)
+## الشرائح والفيديو (studio)
 
-لكل حلقة ملف `slides.pdf` داخل مجلدها، بمقاس 16:9 وبهوية الأكاديمية، جاهز للعرض أثناء التسجيل. وفي مجلد كل شابتر ملف `slides-all.pdf` يجمع شرائح الشابتر كله للمراجعة.
+الشرائح تُبنى بـ Remotion في مجلد `studio/`: كل حلقة تخرج فيديو متحرك (MP4، 1920×1080) لنعرضه أثناء التسجيل أو نركّبه مع الصوت، وملف `slides.pdf` ثابت للمراجعة يوضع في مجلد الحلقة.
 
 - نص الشرائح كلها في ملف واحد لكل شابتر: `courses/01-python-for-ai/<الشابتر>/slides.py`.
 - للتعديل: عدّل `slides.py`، ثم شغّل:
 ```
-python3 courses/01-python-for-ai/slides/engine.py 01-engineer-setup
-node courses/01-python-for-ai/slides/render.js 01-engineer-setup
+python3 studio/scripts/export_data.py            # ينقل النصوص إلى studio
+cd studio && npm install                          # أول مرة فقط
+npm run studio                                    # معاينة حيّة في المتصفح
+node scripts/render.mjs roadmap 01-T1             # فيديو + PDF في studio/out/
 ```
+- الفيديوهات الناتجة لا تُرفع هنا. تذهب إلى `academy-videos` أو Google Drive.
+- حتى الآن: الحلقة `01-T1` بالتصميم الجديد، وفيديو خارطة الطريق. باقي حلقات الشابتر 01 نصوصها جاهزة وتنتظر الرندر.
 
 ## تسمية الملفات
 - إنجليزي، أحرف صغيرة، شرطات بين الكلمات: `02-variables-and-types`.
