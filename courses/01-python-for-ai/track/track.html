@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>FOR Academy — بايثون: الخطوة الأولى نحو الذكاء الاصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite:#121311; --bone:#F2EFE7; --raised:#FAF8F3; --gold:#E2A93B; --gold-text:#80570A;
+    --signal:#FF4B1F; --cobalt:#3550FF; --ink:#121311; --muted:#5E5B53; --line:#D9D5CA; --stone:#8B887E;
+    --ar:'IBM Plex Sans Arabic',sans-serif; --en:'Inter Tight','Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{font-family:var(--ar);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--bone);padding:20mm 18mm 22mm;page-break-after:always;display:flex;flex-direction:column}
+  .page:last-child{page-break-after:auto}
+  .grid-bg{background-image:linear-gradient(rgba(242,239,231,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,239,231,.05) 1px,transparent 1px);background-size:8mm 8mm}
+  .grid-bg-light{background-image:linear-gradient(#E8E4DA 1px,transparent 1px),linear-gradient(90deg,#E8E4DA 1px,transparent 1px);background-size:8mm 8mm}
+  .dark{background-color:var(--graphite);color:var(--bone)}
+  .label{font-family:var(--mono);font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+  .dark .label{color:#A3A094}
+  .lat{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+  code,.code{font-family:var(--mono);font-size:.88em;direction:ltr;unicode-bidi:isolate}
+  h1{font-size:30pt;font-weight:700;line-height:1.35}
+  h2{font-size:21pt;font-weight:700;line-height:1.4;margin-bottom:5mm}
+  h3{font-size:13pt;font-weight:600;line-height:1.5;margin-bottom:2mm}
+  p,li{font-size:11pt;line-height:1.85}
+  .muted{color:var(--muted)}
+  .head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:3mm;margin-bottom:9mm}
+  .head img{height:6mm}
+  .foot{position:absolute;bottom:10mm;left:18mm;right:18mm;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:2.5mm}
+  .bar{display:inline-block;width:14mm;height:3.4mm;background:var(--gold);vertical-align:baseline}
+  ul.clean{list-style:none}
+  ul.clean li{padding-right:6mm;position:relative}
+  ul.clean li::before{content:"";position:absolute;right:0;top:.85em;width:3mm;height:1.2px;background:var(--ink)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+  .card{background:var(--raised);border:1px solid var(--line);border-radius:2px;padding:5mm 5.5mm}
+  table{width:100%;border-collapse:collapse}
+  td,th{font-size:10pt;line-height:1.6;padding:1.6mm 2mm;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{font-weight:600;font-size:9pt;color:var(--muted)}
+  td.n{font-family:var(--mono);font-size:9pt;color:var(--muted);width:9mm;direction:ltr}
+  td.slug{font-family:var(--mono);font-size:8pt;color:var(--stone);direction:ltr;text-align:left;width:52mm}
+  .unit{margin-bottom:6.5mm;break-inside:avoid}
+  .unit-head{display:flex;align-items:baseline;gap:4mm;margin-bottom:1mm}
+  .unit-num{font-family:var(--en);font-weight:700;font-size:20pt;color:var(--ink);direction:ltr;min-width:11mm}
+  .unit-goal{font-size:10pt;color:var(--muted);margin-bottom:2mm;line-height:1.7}
+  /* track map */
+  .map{display:grid;grid-template-columns:repeat(2,1fr);gap:3.2mm 8mm;margin-top:2mm}
+  .node{border:1px solid var(--ink);border-radius:2px;padding:3mm 4mm;display:flex;gap:4mm;align-items:center;background:var(--raised)}
+  .node .k{font-family:var(--en);font-weight:700;font-size:16pt;min-width:9mm;direction:ltr}
+  .node .t{font-weight:600;font-size:10.5pt;line-height:1.45}
+  .node .s{font-size:8.5pt;color:var(--muted);line-height:1.5}
+  .node.final{background:var(--graphite);color:var(--bone);border-color:var(--graphite)}
+  .node.final .s{color:#A3A094}
+  .node.final .k{color:var(--gold)}
+  .flow{display:flex;gap:0;align-items:stretch;margin:4mm 0 6mm}
+  .step{flex:1;border:1px solid var(--ink);padding:3.5mm 3mm;background:var(--raised);position:relative}
+  .step + .step{border-right:none}
+  .step .label{margin-bottom:1.5mm}
+  .step .t{font-weight:600;font-size:10.5pt;line-height:1.45}
+  .step .who{font-size:8.5pt;color:var(--muted);margin-top:1.5mm;line-height:1.5}
+  .step.us{background:var(--graphite);color:var(--bone)}
+  .step.us .who,.step.us .label{color:#A3A094}
+  .pill{display:inline-block;border:1px solid var(--stone);border-radius:999px;padding:0 3mm;font-size:8.5pt;color:var(--muted);margin-left:1.5mm}
+  .q li{margin-bottom:2.5mm}
+  .box{width:4mm;height:4mm;border:1.2px solid var(--ink);display:inline-block;vertical-align:middle;margin-left:3mm}
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="page dark grid-bg" style="padding:24mm 20mm">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <img src="assets/for-academy-bone.svg" style="height:9mm" alt="FOR Academy">
+    <span class="label">COURSE 01 · DRAFT v0.1</span>
+  </div>
+  <div style="margin-top:auto;margin-bottom:auto">
+    <div class="label" style="margin-bottom:8mm">PYTHON FOR AI — THE FIRST STEP</div>
+    <h1 style="font-size:40pt;line-height:1.3">بايثون:<br>الخطوة الأولى نحو<br>الذكاء الاصطناعي</h1>
+    <div style="margin-top:9mm"><span class="bar"></span></div>
+    <p style="margin-top:9mm;font-size:13pt;max-width:135mm;color:#D9D5CA">دليل المسار الكامل: الفكرة، لمن هو، الوحدات العشر بدروسها الثلاثين، المشروع النهائي، وطريقة إنتاج كل درس.</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;border-top:1px solid #34362F;padding-top:4mm">
+    <span class="label">10 UNITS · 30 LESSONS · 1 PROJECT</span>
+    <span class="label">2026-12-05</span>
+  </div>
+</section>
+
+<!-- 2 · IDEA -->
+<section class="page">
+  <div class="head"><img src="assets/for-academy-graphite.svg" alt="FOR Academy"><span class="label">01 · THE IDEA</span></div>
+  <h2>الفكرة</h2>
+  <p style="font-size:12.5pt;max-width:160mm">أول كورس في FOR Academy. نعلّم بايثون من الصفر، لكن كل درس مربوط بهدف واحد: أن يكتب الطالب في النهاية برنامجاً صغيراً يستخدم نموذج ذكاء اصطناعي فعلياً.</p>
+  <p style="margin-top:4mm;max-width:160mm" class="muted">بايثون هنا ليست هدفاً بذاتها. هي الأداة التي سنبني بها كل شيء بعدها في الأكاديمية: الـ Agents، والأتمتة، وتحليل البيانات. لذلك ينتهي كل درس بسطر واحد يقول أين سنحتاج هذا لاحقاً مع الـ AI.</p>
+
+  <div class="cols" style="margin-top:11mm">
+    <div class="card">
+      <div class="label" style="margin-bottom:3mm">WHO IT IS FOR</div>
+      <h3>لمن هذا الكورس (مقترح)</h3>
+      <ul class="clean">
+        <li>مبتدئ لم يكتب كوداً من قبل، أو بدأ ولم يكمل.</li>
+        <li>يريد أن يفهم الـ AI من جهة من يبنيه، لا من يستخدمه فقط.</li>
+        <li>لا يحتاج رياضيات متقدمة في هذا الكورس.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="label" style="margin-bottom:3mm">TOOLS</div>
+      <h3>الأدوات</h3>
+      <ul class="clean">
+        <li><span class="lat">Python 3.12</span> أو أحدث، و <span class="lat">VS Code</span>.</li>
+        <li><span class="lat">Google Colab</span> كبديل بدون تثبيت في البداية.</li>
+        <li>مفتاح <span class="lat">API</span> لنموذج لغوي في الوحدة 8 (المزوّد لم يُحدَّد).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:11mm">
+    <div class="label" style="margin-bottom:3mm">OUTCOMES</div>
+    <h3>في نهاية الكورس يستطيع الطالب أن:</h3>
+    <table style="margin-top:2mm">
+      <tr><td class="n">01</td><td>يكتب برامج بايثون ويشغّلها بنفسه، ويقرأ رسائل الخطأ ويصلحها.</td></tr>
+      <tr><td class="n">02</td><td>يتعامل مع البيانات: نصوص، قوائم، قواميس، ملفات <span class="lat">CSV</span> و <span class="lat">JSON</span>.</td></tr>
+      <tr><td class="n">03</td><td>يستخدم مكتبات خارجية وبيئة افتراضية (<code>venv</code>، <code>pip</code>).</td></tr>
+      <tr><td class="n">04</td><td>يرسل طلباً إلى <span class="lat">API</span> ويقرأ الرد.</td></tr>
+      <tr><td class="n">05</td><td>يفهم ما هو الـ <span class="lat">AI</span> والـ <span class="lat">LLM</span> فهماً صحيحاً، ويعرف حدوده.</td></tr>
+      <tr><td class="n">06</td><td>يستدعي نموذجاً لغوياً من بايثون ويبني به أداة صغيرة كاملة.</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="label">FOR ACADEMY · COURSE 01</span><span class="label">02</span></div>
+</section>
+
+<!-- 3 · MAP -->
+<section class="page grid-bg-light">
+  <div class="head"><img src="assets/for-academy-graphite.svg" alt="FOR Academy"><span class="label">02 · THE TRACK</span></div>
+  <h2>خريطة المسار</h2>
+  <p class="muted" style="max-width:160mm;margin-bottom:6mm">عشر وحدات بالترتيب. كل وحدة تبني على التي قبلها. الوحدات 0 إلى 6 أساس بايثون، والوحدة 7 تفتح الباب للعالم الخارجي، والوحدة 8 هي الـ AI، والوحدة 9 مشروع يجمع كل شيء.</p>
+  <div class="map">
+    <div class="node"><span class="k">0</span><div><div class="t">البداية</div><div class="s">لماذا بايثون، التثبيت، أول برنامج · 3 دروس</div></div></div>
+    <div class="node"><span class="k">1</span><div><div class="t">الأساسيات</div><div class="s">المتغيرات، النصوص، الإدخال والعمليات · 3 دروس</div></div></div>
+    <div class="node"><span class="k">2</span><div><div class="t">التحكم في سير البرنامج</div><div class="s">الشروط، التكرار، مشروع صغير · 3 دروس</div></div></div>
+    <div class="node"><span class="k">3</span><div><div class="t">هياكل البيانات</div><div class="s">القوائم، القواميس، tuples و sets · 4 دروس</div></div></div>
+    <div class="node"><span class="k">4</span><div><div class="t">الدوال وتنظيم الكود</div><div class="s">الدوال، الـ modules، المكتبات، الأخطاء · 4 دروس</div></div></div>
+    <div class="node"><span class="k">5</span><div><div class="t">الملفات والبيانات</div><div class="s">الملفات، CSV و JSON، مدخل pandas · 3 دروس</div></div></div>
+    <div class="node"><span class="k">6</span><div><div class="t">الكلاسات (مختصرة)</div><div class="s">بالقدر الذي نحتاجه لقراءة كود المكتبات · درس واحد</div></div></div>
+    <div class="node"><span class="k">7</span><div><div class="t">الاتصال بالعالم: APIs</div><div class="s">HTTP، مكتبة requests، مفاتيح API · 3 دروس</div></div></div>
+    <div class="node"><span class="k">8</span><div><div class="t">مدخل إلى الذكاء الاصطناعي</div><div class="s">ما هو الـ LLM، أول استدعاء، الـ prompts، الحدود · 5 دروس</div></div></div>
+    <div class="node final"><span class="k">9</span><div><div class="t">المشروع النهائي</div><div class="s">أداة صغيرة كاملة بالذكاء الاصطناعي · درس واحد</div></div></div>
+  </div>
+  <div style="margin-top:9mm;display:flex;gap:10mm;align-items:center">
+    <div style="flex:1;height:1px;background:var(--stone);position:relative"><span style="position:absolute;right:0;top:-2mm;height:4mm;width:1px;background:var(--stone)"></span><span style="position:absolute;left:0;top:-2mm;height:4mm;width:1px;background:var(--stone)"></span></div>
+    <span class="label">PYTHON FOUNDATIONS → APIs → AI → PROJECT</span>
+  </div>
+  <div class="foot"><span class="label">FOR ACADEMY · COURSE 01</span><span class="label">03</span></div>
+</section>
+
+<!-- 4 · UNITS 0–3 -->
+<section class="page">
+  <div class="head"><img src="assets/for-academy-graphite.svg" alt="FOR Academy"><span class="label">03 · UNITS 0–3</span></div>
+  <h2>الوحدات والدروس</h2>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">0</span><h3>البداية</h3></div>
+    <p class="unit-goal">الهدف: أن يشغّل الطالب أول برنامج على جهازه ويعرف إلى أين يذهب هذا الكورس.</p>
+    <table>
+      <tr><td class="n">01</td><td>لماذا بايثون هي لغة الذكاء الاصطناعي، وماذا سنبني في النهاية</td><td class="slug">01-why-python-for-ai</td></tr>
+      <tr><td class="n">02</td><td>تثبيت Python و VS Code، أو العمل على Colab</td><td class="slug">02-setup</td></tr>
+      <tr><td class="n">03</td><td>أول برنامج: <code>print</code>، تشغيل ملف، وقراءة أول رسالة خطأ</td><td class="slug">03-first-program</td></tr>
+    </table>
+  </div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">1</span><h3>الأساسيات</h3></div>
+    <p class="unit-goal">الهدف: أن يخزّن البيانات ويعالجها. النص تحديداً مهم، لأن كل ما يدخل ويخرج من النموذج اللغوي نص.</p>
+    <table>
+      <tr><td class="n">04</td><td>المتغيرات وأنواع البيانات: int، float، str، bool</td><td class="slug">04-variables-and-types</td></tr>
+      <tr><td class="n">05</td><td>النصوص: التقطيع، الدوال، f-strings</td><td class="slug">05-strings</td></tr>
+      <tr><td class="n">06</td><td><code>input</code>، العمليات الحسابية والمقارنة</td><td class="slug">06-input-and-operators</td></tr>
+    </table>
+  </div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">2</span><h3>التحكم في سير البرنامج</h3></div>
+    <p class="unit-goal">الهدف: أن يجعل البرنامج يقرّر ويكرّر، وينهي الوحدة بأول برنامج تفاعلي كامل.</p>
+    <table>
+      <tr><td class="n">07</td><td><code>if</code> و <code>elif</code> و <code>else</code></td><td class="slug">07-conditions</td></tr>
+      <tr><td class="n">08</td><td><code>for</code> و <code>while</code>، و <code>break</code> و <code>continue</code></td><td class="slug">08-loops</td></tr>
+      <tr><td class="n">09</td><td>مشروع صغير: لعبة أسئلة في الطرفية</td><td class="slug">09-mini-project-quiz-game</td></tr>
+    </table>
+  </div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">3</span><h3>هياكل البيانات</h3></div>
+    <p class="unit-goal">الهدف: أن يرتّب مجموعات البيانات. القاموس هنا هو الشكل الذي سيراه لاحقاً في كل رد من أي API.</p>
+    <table>
+      <tr><td class="n">10</td><td>القوائم</td><td class="slug">10-lists</td></tr>
+      <tr><td class="n">11</td><td>القواميس، ولماذا هي شكل البيانات في كل API</td><td class="slug">11-dictionaries</td></tr>
+      <tr><td class="n">12</td><td>tuples و sets، ومتى نستخدم كل نوع</td><td class="slug">12-tuples-and-sets</td></tr>
+      <tr><td class="n">13</td><td>list و dict comprehensions</td><td class="slug">13-comprehensions</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="label">FOR ACADEMY · COURSE 01</span><span class="label">04</span></div>
+</section>
+
+<!-- 5 · UNITS 4–7 -->
+<section class="page">
+  <div class="head"><img src="assets/for-academy-graphite.svg" alt="FOR Academy"><span class="label">04 · UNITS 4–7</span></div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">4</span><h3>الدوال وتنظيم الكود</h3></div>
+    <p class="unit-goal">الهدف: أن يكتب كوداً يُعاد استخدامه، ويثبّت المكتبات بطريقة صحيحة، ولا يخاف من رسائل الخطأ.</p>
+    <table>
+      <tr><td class="n">14</td><td>الدوال: المعاملات والقيم المرجعة</td><td class="slug">14-functions</td></tr>
+      <tr><td class="n">15</td><td>الملفات والـ modules و <code>import</code></td><td class="slug">15-modules-and-imports</td></tr>
+      <tr><td class="n">16</td><td>البيئة الافتراضية وتثبيت المكتبات</td><td class="slug">16-venv-and-pip</td></tr>
+      <tr><td class="n">17</td><td>قراءة الأخطاء، و <code>try</code> و <code>except</code></td><td class="slug">17-errors-and-exceptions</td></tr>
+    </table>
+  </div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">5</span><h3>الملفات والبيانات</h3></div>
+    <p class="unit-goal">الهدف: أن يقرأ بيانات حقيقية من ملفات ويحفظ النتائج. هذا ما سيغذّي به النموذج لاحقاً.</p>
+    <table>
+      <tr><td class="n">18</td><td>قراءة الملفات النصية وكتابتها</td><td class="slug">18-files</td></tr>
+      <tr><td class="n">19</td><td>CSV و JSON</td><td class="slug">19-csv-and-json</td></tr>
+      <tr><td class="n">20</td><td>مدخل سريع إلى pandas لقراءة جدول وتلخيصه</td><td class="slug">20-intro-to-pandas</td></tr>
+    </table>
+  </div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">6</span><h3>الكلاسات (مختصرة)</h3></div>
+    <p class="unit-goal">الهدف: أن يفهم <code>client.chat(...)</code> وما يشبهها حين يقرأها في توثيق أي مكتبة. لا أكثر في هذا الكورس.</p>
+    <table>
+      <tr><td class="n">21</td><td>الكلاسات والكائنات بالقدر الذي نحتاجه لقراءة كود المكتبات</td><td class="slug">21-classes-basics</td></tr>
+    </table>
+  </div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">7</span><h3>الاتصال بالعالم: APIs</h3></div>
+    <p class="unit-goal">الهدف: أن يرسل طلباً لخدمة على الإنترنت ويقرأ ردها، ويحفظ مفتاحه بأمان. هذا هو الجسر إلى الـ AI.</p>
+    <table>
+      <tr><td class="n">22</td><td>ما هو الـ API و HTTP، والطلب والرد</td><td class="slug">22-what-is-an-api</td></tr>
+      <tr><td class="n">23</td><td>مكتبة <code>requests</code> وقراءة رد JSON</td><td class="slug">23-requests-library</td></tr>
+      <tr><td class="n">24</td><td>مفاتيح API ومتغيرات البيئة، ولماذا لا يوضع المفتاح داخل الكود</td><td class="slug">24-api-keys-and-env</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="label">FOR ACADEMY · COURSE 01</span><span class="label">05</span></div>
+</section>
+
+<!-- 6 · UNITS 8–9 -->
+<section class="page">
+  <div class="head"><img src="assets/for-academy-graphite.svg" alt="FOR Academy"><span class="label">05 · UNITS 8–9</span></div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">8</span><h3>مدخل إلى الذكاء الاصطناعي</h3></div>
+    <p class="unit-goal">الهدف: أن يفهم ما يحدث داخل النموذج اللغوي بلا مبالغة، ثم يستدعيه من بايثون ويتحكم في مخرجاته، ويعرف متى لا يستخدمه.</p>
+    <table>
+      <tr><td class="n">25</td><td>ما هو AI و Machine Learning و LLM، بدون مبالغة</td><td class="slug">25-what-is-ai</td></tr>
+      <tr><td class="n">26</td><td>كيف يعمل النموذج اللغوي باختصار: tokens، السياق، الاحتمالات</td><td class="slug">26-how-llms-work</td></tr>
+      <tr><td class="n">27</td><td>أول استدعاء لنموذج لغوي من بايثون</td><td class="slug">27-first-llm-call</td></tr>
+      <tr><td class="n">28</td><td>الـ prompt داخل الكود، والـ system prompt، والمخرجات المنظمة (JSON)</td><td class="slug">28-prompts-in-code</td></tr>
+      <tr><td class="n">29</td><td>الحدود: الهلوسة، التكلفة، الخصوصية، ومتى لا نستخدم AI</td><td class="slug">29-limits-and-costs</td></tr>
+    </table>
+  </div>
+
+  <div class="unit">
+    <div class="unit-head"><span class="unit-num">9</span><h3>المشروع النهائي</h3></div>
+    <p class="unit-goal">الهدف: أن يبني أداة كاملة من الصفر تجمع كل ما سبق: ملفات، بيانات، API، ونموذج لغوي.</p>
+    <table>
+      <tr><td class="n">30</td><td>بناء أداة صغيرة كاملة بالذكاء الاصطناعي</td><td class="slug">30-final-project</td></tr>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:4mm">
+    <div class="label" style="margin-bottom:3mm">FINAL PROJECT · PICK ONE</div>
+    <h3>خيارات المشروع النهائي (اقتراح)</h3>
+    <table style="margin-top:1mm">
+      <tr><td class="n">A</td><td><b>ملخّص الملفات:</b> أداة تقرأ ملفات نصية من مجلد، وتلخّص كل ملف، وتحفظ النتائج في CSV.</td></tr>
+      <tr><td class="n">B</td><td><b>مساعد الوثيقة:</b> مساعد في الطرفية يجيب عن أسئلة من ملف واحد يعطيه الطالب.</td></tr>
+      <tr><td class="n">C</td><td><b>المصنّف:</b> أداة تصنّف رسائل أو تعليقات إلى فئات وتُخرج تقريراً بسيطاً.</td></tr>
+    </table>
+    <div style="display:flex;gap:3mm;align-items:center;margin-top:5mm;direction:ltr;justify-content:flex-end">
+      <span class="label" style="border:1px solid var(--cobalt);color:var(--ink);padding:1.5mm 3mm">FILES</span><span class="label">→</span>
+      <span class="label" style="border:1px solid var(--cobalt);color:var(--ink);padding:1.5mm 3mm">PYTHON</span><span class="label">→</span>
+      <span class="label" style="border:1px solid var(--cobalt);color:var(--ink);padding:1.5mm 3mm">LLM API</span><span class="label">→</span>
+      <span class="label" style="border:1px solid var(--cobalt);color:var(--ink);padding:1.5mm 3mm">CSV / REPORT</span>
+    </div>
+  </div>
+  <div class="foot"><span class="label">FOR ACADEMY · COURSE 01</span><span class="label">06</span></div>
+</section>
+
+<!-- 7 · LESSON + PRODUCTION -->
+<section class="page">
+  <div class="head"><img src="assets/for-academy-graphite.svg" alt="FOR Academy"><span class="label">06 · HOW WE MAKE EACH LESSON</span></div>
+  <h2>شكل الدرس الواحد</h2>
+  <table>
+    <tr><td class="n">01</td><td><b>المدخل:</b> مشكلة أو سؤال يفتح الدرس، في دقيقة تقريباً.</td></tr>
+    <tr><td class="n">02</td><td><b>الفكرة:</b> المفهوم بأبسط شكل، بلا مصطلحات زائدة.</td></tr>
+    <tr><td class="n">03</td><td><b>المثال الحي:</b> كود يعمل كما هو، نشرحه سطراً سطراً.</td></tr>
+    <tr><td class="n">04</td><td><b>الأخطاء الشائعة:</b> ما سيقع فيه الطالب غالباً، وكيف يقرأ الخطأ.</td></tr>
+    <tr><td class="n">05</td><td><b>الخلاصة:</b> ثلاث نقاط.</td></tr>
+    <tr><td class="n">06</td><td><b>الربط بالـ AI:</b> سطر يقول أين سنحتاج هذا لاحقاً.</td></tr>
+  </table>
+  <p class="muted" style="margin-top:3mm;font-size:10pt">ومع كل درس: ملف تمارين (سهل، متوسط، وتحدٍّ اختياري) والحلول في آخره.</p>
+
+  <h2 style="margin-top:11mm">خطة الإنتاج</h2>
+  <div class="flow">
+    <div class="step us"><div class="label">01 · SCRIPT</div><div class="t">نص الدرس والكود والتمارين</div><div class="who">Claude يكتب، محمد يراجع ويعتمد</div></div>
+    <div class="step"><div class="label">02 · RECORD</div><div class="t">تسجيل الشرح والشاشة</div><div class="who">محمد</div></div>
+    <div class="step"><div class="label">03 · UPLOAD</div><div class="t">رفع التسجيل الخام</div><div class="who">Google Drive، لا GitHub</div></div>
+    <div class="step us"><div class="label">04 · DESIGN</div><div class="t">الشرائح، الـ Thumbnail، عناصر القناة، نص يوتيوب</div><div class="who">Claude يجهّز، الـ CEO يعتمد الهوية</div></div>
+    <div class="step"><div class="label">05 · PUBLISH</div><div class="t">المونتاج النهائي والنشر</div><div class="who">الفيديو النهائي في academy-videos</div></div>
+  </div>
+  <table>
+    <tr><th style="width:38mm">أين يوضع</th><th>ماذا</th></tr>
+    <tr><td class="code">academy-course</td><td>خطة الدرس والنص والكود والتمارين: <code>courses/01-python-for-ai/lessons/&lt;NN-slug&gt;/</code></td></tr>
+    <tr><td class="code">academy-videos</td><td>الفيديو النهائي، الـ Thumbnail، <code>youtube.md</code>. نفس اسم مجلد الدرس.</td></tr>
+    <tr><td>Google Drive</td><td>التسجيلات الخام قبل المونتاج.</td></tr>
+  </table>
+  <div class="foot"><span class="label">FOR ACADEMY · COURSE 01</span><span class="label">07</span></div>
+</section>
+
+<!-- 8 · OPEN QUESTIONS -->
+<section class="page dark grid-bg">
+  <div class="head" style="border-color:#34362F"><img src="assets/for-academy-bone.svg" alt="FOR Academy"><span class="label">07 · OPEN QUESTIONS</span></div>
+  <h2>ما لم يُحسم بعد</h2>
+  <p style="color:#D9D5CA;max-width:160mm;margin-bottom:8mm">هذا الدليل مسودة. القرار في المنهج لمحمد. هذه الأسئلة تحتاج جواباً قبل تسجيل أول درس أو أثناءه.</p>
+  <ul class="q" style="list-style:none">
+    <li><span class="box" style="border-color:var(--bone)"></span>مستوى الجمهور النهائي: مبتدئ تماماً، أم يعرف أساسيات البرمجة.</li>
+    <li><span class="box" style="border-color:var(--bone)"></span>لهجة الشرح.</li>
+    <li><span class="box" style="border-color:var(--bone)"></span>مجاني أم مدفوع، أو جزء مجاني على يوتيوب والباقي مدفوع.</li>
+    <li><span class="box" style="border-color:var(--bone)"></span>شكل التقديم: فيديوهات مسجّلة فقط، أم مع جلسات مباشرة.</li>
+    <li><span class="box" style="border-color:var(--bone)"></span>طول الدرس المستهدف.</li>
+    <li><span class="box" style="border-color:var(--bone)"></span>مزوّد النموذج اللغوي في الوحدة 8، وهل نستخدم نموذجاً مجانياً أو محلياً حتى لا يدفع الطالب.</li>
+    <li><span class="box" style="border-color:var(--bone)"></span>هل وحدة الكلاسات ضرورية في الكورس الأول أم تؤجَّل.</li>
+    <li><span class="box" style="border-color:var(--bone)"></span>عدد الدروس النهائي (المسودة: 30 درساً).</li>
+  </ul>
+  <div style="margin-top:auto">
+    <div class="label" style="margin-bottom:4mm">NEXT</div>
+    <p style="font-size:14pt;font-weight:600">الخطوة التالية: نص الدرس الأول <span class="code" style="color:var(--gold)">01-why-python-for-ai</span></p>
+  </div>
+  <div class="foot" style="border-color:#34362F"><span class="label">FOR ACADEMY · COURSE 01</span><span class="label">08</span></div>
+</section>
+
+</body>
+</html>
