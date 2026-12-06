@@ -56,7 +56,7 @@ To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `no
   `[[phrase]]` = gold highlight (one per slide), `backticks` = code.
   Every command and error message on a slide must be checked by running it.
 - Motion follows the brand: short eased entrances, lines drawn, typing code, no bounce or parallax.
-- Done: the intro episode 01-T1 (includes the roadmap), video committed. Other decks: text only; the founder
+- Done: the intro episode 01-T1 and the standalone roadmap (`track/roadmap.mp4`), videos committed. Other decks: text only; the founder
   asked for the animated video for the intro only, so do not render other episodes unless asked.
 - Slide videos are the one kind of video kept here (founder decision, 2026-12-06): `slides.mp4` in the episode folder,
   silent, a few MB each. `studio/out/` stays ignored. Final edited videos go to `academy-videos`.
