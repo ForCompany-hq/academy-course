@@ -6,6 +6,7 @@ import { Frame } from "./components/ui";
 import { animEnd, SlideBody, slideDuration } from "./scenes/scenes";
 import type { Deck, Slide } from "./types";
 import ch01 from "./data/decks/01-engineer-setup.json";
+import { Trailer, trailerDuration, TrailerStill } from "./trailer/Trailer";
 
 const DECKS: Deck[] = [...(ch01 as unknown as Deck[])];
 const KIND_EN = { theory: "THEORY", practice: "PRACTICE", project: "PROJECT" } as const;
@@ -70,6 +71,8 @@ export const Root: React.FC = () => (
     {DECKS.map((d) => (
       <Composition key={d.code} id={`ep-${d.code}`} component={DeckVideo} defaultProps={{ code: d.code }} durationInFrames={deckDuration(d)} fps={FPS} width={W} height={H} />
     ))}
+    <Composition id="trailer" component={Trailer} durationInFrames={trailerDuration} fps={FPS} width={W} height={H} />
+    <Composition id="trailer-still" component={TrailerStill} defaultProps={{ scene: "hook", at: 200 }} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="still" component={SlideStill} defaultProps={{ code: DECKS[0].code, index: 0 }} durationInFrames={1} fps={FPS} width={W} height={H} />
   </>
 );

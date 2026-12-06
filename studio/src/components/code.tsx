@@ -29,12 +29,12 @@ export const tokenize = (line: string): Tok[] => {
 /** Code editor window that types its content. Returns the frame when typing ends via onEnd. */
 export const typingEnd = (code: string, start: number, cps = 2.2) => start + Math.ceil(code.length / cps);
 
-export const CodeWindow: React.FC<{ code: string; file?: string; start: number; cps?: number }> = ({ code, file, start, cps = 2.2 }) => {
+export const CodeWindow: React.FC<{ code: string; file?: string; start: number; cps?: number; fontSize?: number }> = ({ code, file, start, cps = 2.2, fontSize }) => {
   const frame = useFrame();
   const shown = Math.max(0, Math.floor((frame - start) * cps));
   const lines = code.split("\n");
   const dense = lines.length > 7;
-  const fs = dense ? 32 : 42;
+  const fs = fontSize ?? (dense ? 32 : 42);
   let budget = shown;
   const done = shown >= code.length;
   return (
@@ -93,11 +93,11 @@ export const terminalEnd = (lines: string[], start: number) => {
   return f;
 };
 
-export const Terminal: React.FC<{ lines: string[]; start: number }> = ({ lines, start }) => {
+export const Terminal: React.FC<{ lines: string[]; start: number; fontSize?: number }> = ({ lines, start, fontSize }) => {
   const frame = useFrame();
   const dense = lines.length >= 8;
   const xdense = lines.length >= 11;
-  const fs = xdense ? 25 : dense ? 30 : 36;
+  const fs = fontSize ?? (xdense ? 25 : dense ? 30 : 36);
   let t = start;
   const rows: React.ReactNode[] = [];
   let cursorRow = -1;
