@@ -50,14 +50,16 @@ To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `no
 ## Slides (Remotion studio)
 - Source text: `<chapter>/slides.py` (DECKS list). `python3 studio/scripts/export_data.py` writes it to
   `studio/src/data/` (with `curriculum.json`). Render: `cd studio && node scripts/render.mjs <code|roadmap>`
-  gives `out/<chapter>/<code>.mp4` and `<code>-slides.pdf`; copy the PDF to the episode folder as `slides.pdf`.
+  gives `out/<chapter>/<code>.mp4` and `<code>-slides.pdf`; copy them to the episode folder as `slides.mp4` and `slides.pdf`.
 - Slide types: cover, point, cards, flow, code, terminal, compare, steps, stats, roadmap, summary, next.
   Bullets may be `(icon, text)`, flow/steps items `(head, desc, icon)`; icons are lucide-react names.
   `[[phrase]]` = gold highlight (one per slide), `backticks` = code.
   Every command and error message on a slide must be checked by running it.
 - Motion follows the brand: short eased entrances, lines drawn, typing code, no bounce or parallax.
-- Done: 01-T1 and the course roadmap in the new style. Other chapter-01 decks have text, not yet rendered.
-- MP4s never go in this repo (`studio/out/` is ignored).
+- Done: the intro episode 01-T1 (includes the roadmap), video committed. Other decks: text only; the founder
+  asked for the animated video for the intro only, so do not render other episodes unless asked.
+- Slide videos are the one kind of video kept here (founder decision, 2026-12-06): `slides.mp4` in the episode folder,
+  silent, a few MB each. `studio/out/` stays ignored. Final edited videos go to `academy-videos`.
 
 ## Rules
 - File names: English, lowercase, hyphen-separated, two-digit numbering (`01-`), no spaces or Arabic.
@@ -67,5 +69,5 @@ To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `no
   Comments in code are in English.
 - Voice: a senior engineer explaining to a smart colleague. Short, concrete, honest about
   limits. No hype words ("revolutionary", "game-changing", "unleash"), no exclamation marks.
-- No videos, raw footage or editing project files here. No API keys, passwords or `.env` files, ever.
+- No final videos, raw footage or editing project files here (only the rendered `slides.mp4` files). No API keys, passwords or `.env` files, ever.
 - Visual rules for slides and thumbnails: `hq/brand/project/README.md`.

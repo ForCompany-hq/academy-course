@@ -55,14 +55,24 @@ export const CodeWindow: React.FC<{ code: string; file?: string; start: number; 
           return (
             <div key={li} style={{ display: "flex", minHeight: fs * 1.6 }}>
               <span style={{ width: 96, textAlign: "right", paddingRight: 28, color: C.stone, flex: "none", fontSize: fs * 0.7, lineHeight: `${fs * 1.6}px` }}>{li + 1}</span>
-              <span style={{ whiteSpace: "pre", unicodeBidi: "plaintext" }}>
+              <span style={{ whiteSpace: "pre" }}>
                 {tokenize(ln).map((t, ti) => {
                   if (left <= 0) return null;
                   const txt = t.text.slice(0, left);
                   left -= t.text.length;
+                  const m = /[\u0600-\u06FF]/.test(txt) ? txt.match(/^(f?["'])(.*?)(["']?)$/) : null;
                   return (
                     <span key={ti} style={{ color: t.color, fontWeight: t.weight ?? 400 }}>
-                      {txt}
+                      {m ? (
+                        <>
+                          {m[1]}
+                          {/* Arabic string content as one right-to-left unit, so it reads naturally */}
+                          <span style={{ unicodeBidi: "isolate", direction: "rtl" }}>{m[2]}</span>
+                          {m[3]}
+                        </>
+                      ) : (
+                        txt
+                      )}
                     </span>
                   );
                 })}
@@ -86,7 +96,8 @@ export const terminalEnd = (lines: string[], start: number) => {
 export const Terminal: React.FC<{ lines: string[]; start: number }> = ({ lines, start }) => {
   const frame = useFrame();
   const dense = lines.length >= 8;
-  const fs = dense ? 30 : 36;
+  const xdense = lines.length >= 11;
+  const fs = xdense ? 25 : dense ? 30 : 36;
   let t = start;
   const rows: React.ReactNode[] = [];
   let cursorRow = -1;
@@ -127,7 +138,7 @@ export const Terminal: React.FC<{ lines: string[]; start: number }> = ({ lines, 
         ))}
         <span style={{ marginLeft: "auto", fontFamily: F.mono, fontSize: 20, color: C.stone, letterSpacing: "0.12em" }}>TERMINAL</span>
       </div>
-      <div style={{ padding: dense ? "20px 36px" : "28px 40px", fontFamily: `${F.mono}, ${F.ar}`, fontSize: fs, lineHeight: 1.6, minHeight: fs * 1.6 * Math.min(lines.length, 4) + 40, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+      <div style={{ padding: dense ? "20px 36px" : "28px 40px", fontFamily: `${F.mono}, ${F.ar}`, fontSize: fs, lineHeight: xdense ? 1.45 : 1.6, minHeight: fs * 1.6 * Math.min(lines.length, 4) + 40, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
         {rows}
         {finished && (
           <div>

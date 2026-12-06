@@ -16,6 +16,8 @@ venv/
 *.wav
 *.prproj
 *.drp
+# Exception: rendered slide videos (from studio/), decided 2026-12-06
+!courses/**/slides.mp4
 
 # OS
 .DS_Store
