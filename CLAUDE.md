@@ -50,7 +50,7 @@ To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `no
 ## Slides (Remotion studio)
 - Source text: `<chapter>/slides.py` (DECKS list). `python3 studio/scripts/export_data.py` writes it to
   `studio/src/data/` (with `curriculum.json`). Render: `cd studio && node scripts/render.mjs <code|roadmap>`
-  gives `out/<chapter>/<code>.mp4` and `<code>-slides.pdf`; copy them to the episode folder as `slides.mp4` and `slides.pdf`.
+  gives `out/<chapter>/<code>.mp4` and `<code>-slides.pdf`; the MP4 is a silent preview; copy only the PDF to the episode folder as `slides.pdf`.
 - Slide types: cover, point, cards, flow, code, terminal, compare, steps, stats, roadmap, summary, next.
   Bullets may be `(icon, text)`, flow/steps items `(head, desc, icon)`; icons are lucide-react names.
   `[[phrase]]` = gold highlight (one per slide), `backticks` = code.
