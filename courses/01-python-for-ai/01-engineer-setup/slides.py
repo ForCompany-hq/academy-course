@@ -210,7 +210,7 @@ DECKS = [
             {"t": "point", "title": "ماذا [[أنشأ]] uv؟", "bullets": [
                 "`pyproject.toml`: بطاقة المشروع ومكتباته.",
                 "`main.py`: نقطة البداية.",
-                "`.venv`: بيئة المشروع المعزولة، تُنشأ عند أول تشغيل.",
+                "`.venv` و `uv.lock`: البيئة المعزولة وقائمة المكتبات بالضبط، يُنشآن عند أول تشغيل.",
                 "`.git` و `.gitignore`: المستودع جاهز من البداية."]},
             {"t": "point", "title": "إذا [[لم يعمل]]", "bullets": [
                 "`command not found`: أغلق الطرفية وافتحها من جديد.",
@@ -271,10 +271,11 @@ DECKS = [
         "slides": [
             {"t": "cover", "title": "أول مستودع على [[GitHub]]", "sub": "تطبيق عملي: من مجلد على جهازك إلى رابط على GitHub."},
             {"t": "terminal", "title": "عرّف [[نفسك]] لـ Git", "lines": [
-                "# مرة واحدة على كل جهاز", '$ git config --global user.name "Sara Ahmad"', '$ git config --global user.email "sara@example.com"'],
-             "caption": "استخدم نفس البريد الذي ستسجّل به في GitHub."},
+                "# مرة واحدة على كل جهاز", '$ git config --global user.name "Sara Ahmad"', '$ git config --global user.email "sara@example.com"',
+                "$ git config --global init.defaultBranch main"],
+             "caption": "استخدم نفس البريد الذي ستسجّل به في GitHub. السطر الأخير يسمّي الفرع الأول `main` في كل مشروع جديد."},
             {"t": "terminal", "title": "المستودع [[جاهز]] أصلاً", "lines": [
-                "$ cd hello-for", "$ git status", "On branch main", "Untracked files:", "  .gitignore", "  .python-version", "  README.md", "  main.py", "  pyproject.toml"],
+                "$ cd hello-for", "# المشروع أُنشئ قبل الإعداد، فنسمّي فرعه main", "$ git branch -M main", "$ git status", "On branch main", "Untracked files:", "  .gitignore", "  .python-version", "  README.md", "  main.py", "  pyproject.toml", "  uv.lock"],
              "caption": "`uv init` أنشأ المستودع. في مجلد آخر نبدأ بـ `git init`."},
             {"t": "point", "title": "ملف [[.gitignore]]", "bullets": [
                 "uv أنشأه لك.",

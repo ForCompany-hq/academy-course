@@ -41,6 +41,12 @@ courses/<NN-course-slug>/
 ```
 To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `node track/render.js`.
 
+## Recording scripts
+- Each episode folder has `script.md`: one `### NN` section per slide, spoken text in light Levantine colloquial
+  (dialect still an open question), English terms in Latin script. `**[شاشة]**` / `**[شريحة]**` switch between screen
+  recording and slides. Chapter index with durations: `<chapter>/README.md`. Done: chapter 01 (draft v0.1).
+- Scripts and slides must agree: when a slide changes, update the script section with the same number.
+
 ## Slides (Remotion studio)
 - Source text: `<chapter>/slides.py` (DECKS list). `python3 studio/scripts/export_data.py` writes it to
   `studio/src/data/` (with `curriculum.json`). Render: `cd studio && node scripts/render.mjs <code|roadmap>`
