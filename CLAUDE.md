@@ -56,10 +56,10 @@ To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `no
   `[[phrase]]` = gold highlight (one per slide), `backticks` = code.
   Every command and error message on a slide must be checked by running it.
 - Motion follows the brand: short eased entrances, lines drawn, typing code, no bounce or parallax.
-- Done: the intro episode 01-T1 and the standalone roadmap (`track/roadmap.mp4`), videos committed. Other decks: text only; the founder
-  asked for the animated video for the intro only, so do not render other episodes unless asked.
-- Slide videos are the one kind of video kept here (founder decision, 2026-12-06): `slides.mp4` in the episode folder,
-  silent, a few MB each. `studio/out/` stays ignored. Final edited videos go to `academy-videos`.
+- Done: slides and scripts for chapter 01. Waiting for the recorded audio of 01-T1 to build the first real video.
+- Workflow: script.md + slides.py → founder records the voice → the video is built on that audio, each slide
+  timed to its section of the narration (so the video is as long as the recording). Silent fixed-length renders
+  are previews only, never the deliverable. No videos in this repo; final videos go to `academy-videos`.
 
 ## Rules
 - File names: English, lowercase, hyphen-separated, two-digit numbering (`01-`), no spaces or Arabic.
@@ -69,5 +69,5 @@ To change the curriculum: edit `curriculum.json`, run `track/build.py`, then `no
   Comments in code are in English.
 - Voice: a senior engineer explaining to a smart colleague. Short, concrete, honest about
   limits. No hype words ("revolutionary", "game-changing", "unleash"), no exclamation marks.
-- No final videos, raw footage or editing project files here (only the rendered `slides.mp4` files). No API keys, passwords or `.env` files, ever.
+- No final videos, raw footage or editing project files here. No API keys, passwords or `.env` files, ever.
 - Visual rules for slides and thumbnails: `hq/brand/project/README.md`.
