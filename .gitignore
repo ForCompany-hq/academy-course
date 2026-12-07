@@ -11,6 +11,8 @@ venv/
 
 # Video and editing files belong in academy-videos or on drives
 *.mp4
+# Exception (2026-12-07): the course trailer.
+!studio/trailer/course-01-trailer.mp4
 *.mov
 *.mkv
 *.wav
