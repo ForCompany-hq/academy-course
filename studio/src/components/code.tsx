@@ -93,7 +93,7 @@ export const terminalEnd = (lines: string[], start: number) => {
   return f;
 };
 
-export const Terminal: React.FC<{ lines: string[]; start: number; fontSize?: number }> = ({ lines, start, fontSize }) => {
+export const Terminal: React.FC<{ lines: string[]; start: number; fontSize?: number; at?: number[] }> = ({ lines, start, fontSize, at }) => {
   const frame = useFrame();
   const dense = lines.length >= 8;
   const xdense = lines.length >= 11;
@@ -101,9 +101,13 @@ export const Terminal: React.FC<{ lines: string[]; start: number; fontSize?: num
   let t = start;
   const rows: React.ReactNode[] = [];
   let cursorRow = -1;
+  let cmd = 0;
   lines.forEach((l, i) => {
     const m = l.match(/^(\$|PS>) (.*)$/);
     if (m) {
+      // optional per-command start frames (e.g. synced to narration)
+      if (at && at[cmd] !== undefined) t = Math.max(t, at[cmd] - 6);
+      cmd++;
       const begin = t + 6;
       const dur = Math.ceil(m[2].length / 2.6);
       t = begin + dur + 4;

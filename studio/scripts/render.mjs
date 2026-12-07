@@ -1,5 +1,6 @@
 // Render episodes to MP4 and their slides to a PDF handout.
 //   node scripts/render.mjs roadmap            → out/roadmap.mp4
+//   node scripts/render.mjs trailer            → out/trailer.mp4 (needs public/audio/trailer-mix.wav and public/brand/)
 //   node scripts/render.mjs 01-T1 01-T2        → out/<chapter>/<code>.mp4 + <code>-slides.pdf
 //   node scripts/render.mjs 01-T1 --pdf-only   → PDF only (fast)
 import { bundle } from "@remotion/bundler";
@@ -49,6 +50,18 @@ for (const t of targets) {
     const out = path.join(OUT, "roadmap.mp4");
     await renderMedia({ serveUrl, composition: comp, codec: "h264", crf: 16, outputLocation: out, ...chromeOpts });
     await renderStill({ serveUrl, composition: comp, frame: comp.durationInFrames - 1, output: path.join(OUT, "roadmap.png"), ...chromeOpts });
+    console.log("✓", out);
+    continue;
+  }
+  if (t === "trailer") {
+    const comp = await selectComposition({ serveUrl, id: "trailer", ...chromeOpts });
+    fs.mkdirSync(OUT, { recursive: true });
+    const out = path.join(OUT, "trailer.mp4");
+    let last = -1;
+    await renderMedia({
+      serveUrl, composition: comp, codec: "h264", crf: 16, audioCodec: "aac", audioBitrate: "320k", outputLocation: out, ...chromeOpts,
+      onProgress: ({ progress }) => { const p = Math.floor(progress * 20); if (p !== last) { last = p; console.log(`${p * 5}%`); } },
+    });
     console.log("✓", out);
     continue;
   }

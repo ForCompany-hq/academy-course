@@ -35,15 +35,30 @@ const nodePos = (i: number) => {
   const k = i - 8;
   return { x: X0 + k * STEP, y: ROW_Y[1], d: SEG + OUT * 2 + TURN + k * STEP };
 };
-const atDist = (d: number) => DRAW_START + (d / TOTAL) * DRAW_DUR;
+const atDistLinear = (d: number) => DRAW_START + (d / TOTAL) * DRAW_DUR;
+/** Optional sync: [chapter index, frame] pairs the route head must reach (e.g. from narration). */
+type Reach = [number, number][];
+const reachTable = (reach: Reach) => {
+  const ds = [0, ...reach.map(([i]) => nodePos(i).d), TOTAL];
+  const fs = [reach[0][1] - 4, ...reach.map(([, f]) => f), reach[reach.length - 1][1] + 12];
+  return { ds, fs };
+};
+const interp = (x: number, xs: number[], ys: number[]) => {
+  if (x <= xs[0]) return ys[0];
+  for (let k = 1; k < xs.length; k++) if (x <= xs[k]) return ys[k - 1] + ((x - xs[k - 1]) / (xs[k] - xs[k - 1] || 1)) * (ys[k] - ys[k - 1]);
+  return ys[ys.length - 1];
+};
 
 export const roadmapEnd = DRAW_START + DRAW_DUR + 50;
 
 const pathD = `M ${BW - X0} ${ROW_Y[0]} H ${TURN_X} V ${ROW_Y[1]} H ${BW - X0}`;
 
-export const Roadmap: React.FC<{ title?: string }> = ({ title }) => {
+export const Roadmap: React.FC<{ title?: string; reach?: Reach }> = ({ title, reach }) => {
   const frame = useFrame();
-  const drawn = lin(frame, DRAW_START, DRAW_DUR) * TOTAL;
+  const tbl = reach ? reachTable(reach) : null;
+  const atDist = (d: number) => (tbl ? interp(d, tbl.ds, tbl.fs) : atDistLinear(d));
+  const drawn = tbl ? interp(frame, tbl.fs, tbl.ds) : lin(frame, DRAW_START, DRAW_DUR) * TOTAL;
+  const doneAt = tbl ? tbl.fs[tbl.fs.length - 1] : DRAW_START + DRAW_DUR;
   const chapters = cur.chapters;
   const episodes = chapters.reduce((s, c) => s + c.theory.length + c.practice.length + 1, 0);
 
@@ -122,7 +137,7 @@ export const Roadmap: React.FC<{ title?: string }> = ({ title }) => {
         })}
 
         {/* phase-1 → 16 is the promise: the finish flag */}
-        <div style={{ position: "absolute", left: BW - X0 + 70, top: ROW_Y[1] - 22, ...enter(frame, DRAW_START + DRAW_DUR, 0, 12) }}>
+        <div style={{ position: "absolute", left: BW - X0 + 70, top: ROW_Y[1] - 22, ...enter(frame, doneAt, 0, 12) }}>
           <Icon name="Flag" size={44} />
         </div>
       </div>
@@ -135,7 +150,7 @@ export const Roadmap: React.FC<{ title?: string }> = ({ title }) => {
           [episodes, "حلقة"],
           [chapters.length, "مشروع على GitHub"],
         ] as [number, string][]).map(([v, l], i) => {
-          const st = DRAW_START + DRAW_DUR + 4 + i * 6;
+          const st = doneAt + 4 + i * 6;
           return (
             <div key={i} style={{ flex: 1, display: "flex", alignItems: "baseline", gap: 16, padding: "16px 0", ...enter(frame, st, 12) }}>
               <span style={{ fontFamily: F.en, fontWeight: 700, fontSize: 56, fontVariantNumeric: "tabular-nums" }}>{Math.round(v * prog(frame, st, 24))}</span>

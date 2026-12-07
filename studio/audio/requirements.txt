@@ -1,0 +1,8 @@
+# Trailer audio pipeline (python 3.11+). ffmpeg must be on PATH.
+faster-whisper
+noisereduce
+pyrnnoise
+pedalboard
+soundfile
+scipy
+numpy

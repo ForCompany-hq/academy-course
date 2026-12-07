@@ -1,2 +1,8 @@
 node_modules/
 out/
+
+# Generated locally (scripts/brand-frames.sh, trailer audio mix): not committed
+public/brand/
+public/audio/
+*.m4a
+*.mp3
