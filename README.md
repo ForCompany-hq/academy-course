@@ -63,6 +63,7 @@ npm run studio                                    # معاينة حيّة في �
 node scripts/render.mjs roadmap 01-T1             # فيديو + PDF في studio/out/
 ```
 - لا فيديوهات في هذا المستودع. `studio/out/` مستثنى من Git.
+- استثناء واحد (قرار 2026-12-07): فيديو الـ trailer للكورس في `studio/trailer/course-01-trailer.mp4`، وهو نفسه مقدمة صفحة الكورس على الموقع.
 
 ## تسمية الملفات
 - إنجليزي، أحرف صغيرة، شرطات بين الكلمات: `02-variables-and-types`.
