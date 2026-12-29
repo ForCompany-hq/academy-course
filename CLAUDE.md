@@ -9,11 +9,13 @@ live in `ForCompany-hq/hq` (`CLAUDE.md`, `decisions/log.md`); those win if anyth
   scope go through him.
 - FOR Academy is the first unit to launch. Nothing is launched yet: no students, results or
   statistics. Never invent any.
-- First course: **Python and AI Engineering** (`courses/01-python-for-ai/`), a **paid** course: from zero
+- Python course: **Python and AI Engineering** (`courses/01-python-for-ai/`), a **paid** course: from zero
   to a deployed AI app. Outline v0.3: 16 chapters in 4 phases (professional Python, software
   engineering, data and ML, AI engineering), 66 theory, 46 practice, 16 projects. Draft until Mohammad approves it.
-- Second course, **proposed only**: `courses/02-ai-fine-tuning/` ("AI ع مقاسك", fine-tuning open models on your own data).
-  Plan v0.1: 8 chapters in 3 phases, 53 episodes. Waiting on a social poll and Mohammad's approval; paid or free not decided.
+- **First course to launch: AI ع مقاسك** (`courses/02-ai-fine-tuning/`; folder number kept for now). Founder's decision
+  2026-12-29, Mohammad to confirm. Short, simple, for everyone: no programming or maths, ready Colab notebooks, free GPU.
+  Draft v0.2: 5 chapters in 2 phases, 23 episodes. Paid or free not decided. Keep it short: do not add depth here,
+  depth belongs in the Python course, which now launches after it.
 - Because it is paid, depth matters: real engineering practice (Git, tests, CI, types), Arabic-specific
   material, portfolio-grade projects. Never claim student numbers, job outcomes or comparisons we cannot back.
 - Still open (do not present as decided): price and platform, what subscribers get beyond video,
