@@ -32,6 +32,18 @@ def ch_min(ch):
 total_min = sum(ch_min(c) for c in chapters)
 
 
+def rng(lst):
+    lo, hi = min(lst), max(lst)
+    return f"{lo}" if lo == hi else f"{lo}–{hi}"
+
+
+all_min = [i["minutes"] for c in chapters for i in items(c)]
+r_all = rng(all_min)
+r_t = rng([l["minutes"] for c in chapters for l in c["theory"]])
+r_p = rng([l["minutes"] for c in chapters for l in c["practice"]])
+r_pr = rng([c["project"]["minutes"] for c in chapters])
+
+
 def hm(m):
     h, r = divmod(m, 60)
     if not h:
@@ -53,7 +65,7 @@ md.append(f"> **الحالة: {course['status']} {course['version']} ({course['d
 md.append(f"> هذا الملف يُولَّد من `curriculum.json` بالأمر `python3 courses/{course['slug']}/track/build.py`. عدّل `curriculum.json` ثم أعد التوليد، ولا تعدّل هذا الملف يدوياً.\n")
 md.append("## الكورس بالأرقام")
 md.append(f"- {len(chapters)} شباتر في {ph_word}، {n_total} حلقة: {n_theory} نظري، {n_practice} عملي، {n_projects} مشاريع.")
-md.append(f"- مدة الفيديو: حوالي **{hm(total_min)}** (تقدير). الحلقة بين 7 و 20 دقيقة.")
+md.append(f"- مدة الفيديو: حوالي **{hm(total_min)}** (تقدير). الحلقة {r_all} دقائق.")
 md.append(f"- مدة الدراسة المقترحة: **{len(data['schedule']['plan'])} أسابيع**. {data['schedule']['note']}\n")
 md.append("| الجزء | الرمز | ماذا فيه |")
 md.append("| --- | --- | --- |")
@@ -139,7 +151,7 @@ pages.append(f"""
     <p style="margin-top:2mm;font-size:11.5pt;max-width:140mm;color:#A3A094">الخطة، المدة، ماذا نشرح في كل حلقة، والمشاريع. كورس قصير للجميع، بلا خبرة برمجة.</p>
   </div>
   <div class="row-between" style="border-top:1px solid #34362F;padding-top:4mm">
-    <span class="label">{len(chapters)} CHAPTERS · {n_total} EPISODES · ~{total_min // 60}.{(total_min % 60) * 10 // 60} H VIDEO · {weeks} WEEKS</span>
+    <span class="label">{len(chapters)} CHAPTERS · {n_total} EPISODES · ~{total_min} MIN VIDEO · {weeks} WEEKS</span>
     <span class="label">{course['date']}</span>
   </div>
 </section>""")
@@ -155,18 +167,18 @@ pages.append(f"""
     <div><div class="big">{len(chapters)}</div><div class="s">شباتر</div></div>
     <div><div class="big">{n_total}</div><div class="s">حلقة</div></div>
     <div><div class="big">{n_projects}</div><div class="s">مشاريع</div></div>
-    <div><div class="big">~{total_min // 60}.{(total_min % 60) * 10 // 60}</div><div class="s">ساعة فيديو</div></div>
+    <div><div class="big">~{total_min}</div><div class="s">دقيقة فيديو</div></div>
     <div><div class="big">{weeks}</div><div class="s">أسابيع دراسة</div></div>
   </div>
-  <p class="muted s" style="margin-top:2mm">المدد تقدير للتخطيط: الحلقة بين 7 و 20 دقيقة. تُراجع بعد تسجيل أول شابتر.</p>
+  <p class="muted s" style="margin-top:2mm">الحلقة {r_all} دقائق. {e(data["schedule"]["note"])}</p>
 
   <h2 style="margin-top:7mm">كيف ينقسم كل شابتر</h2>
   <div class="anatomy">
-    <div class="part"><div class="label">T · THEORY</div><div class="t">شرح</div><div class="s">الفكرة بكلام بسيط وأمثلة من الحياة. 7–10 دقائق.</div></div>
+    <div class="part"><div class="label">T · THEORY</div><div class="t">شرح</div><div class="s">الفكرة بكلام بسيط وأمثلة من الحياة. {r_t} دقائق.</div></div>
     <div class="arrow">←</div>
-    <div class="part"><div class="label">P · PRACTICE</div><div class="t">تطبيق</div><div class="s">نشغّل الدفتر الجاهز خطوة بخطوة مع الطالب. 10–15 دقيقة.</div></div>
+    <div class="part"><div class="label">P · PRACTICE</div><div class="t">تطبيق</div><div class="s">نشغّل الدفتر الجاهز خطوة بخطوة مع الطالب. {r_p} دقائق.</div></div>
     <div class="arrow">←</div>
-    <div class="part dark"><div class="label">PR · PROJECT</div><div class="t">مشروع</div><div class="s">الطالب يطبّق على مهمته وبياناته هو. 15–20 دقيقة.</div></div>
+    <div class="part dark"><div class="label">PR · PROJECT</div><div class="t">مشروع</div><div class="s">الطالب يطبّق على مهمته وبياناته هو. {r_pr} دقائق.</div></div>
   </div>
 
   <div class="card" style="margin-top:7mm"><div class="label" style="margin-bottom:2mm">PREREQUISITES</div><h3>ماذا يحتاج الطالب</h3>

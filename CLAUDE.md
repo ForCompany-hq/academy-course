@@ -16,6 +16,9 @@ live in `ForCompany-hq/hq` (`CLAUDE.md`, `decisions/log.md`); those win if anyth
   2026-12-29, Mohammad to confirm. Short, simple, for everyone: no programming or maths, ready Colab notebooks, free GPU.
   Draft v0.2: 5 chapters in 2 phases, 23 episodes. Paid or free not decided. Keep it short: do not add depth here,
   depth belongs in the Python course, which now launches after it.
+  Recording scripts for all 23 episodes: draft v0.1 (2026-12-29), index per chapter in `<chapter>/README.md`, about 100 min
+  of video. Running example: the fictional bookshop «سطر». `[...]` marks values to fill from real runs (outputs, timings,
+  model name); never pre-write them. The Colab notebooks under `notebooks/` are not built yet and must be tested on the free tier first.
 - Because it is paid, depth matters: real engineering practice (Git, tests, CI, types), Arabic-specific
   material, portfolio-grade projects. Never claim student numbers, job outcomes or comparisons we cannot back.
 - Still open (do not present as decided): price and platform, what subscribers get beyond video,
